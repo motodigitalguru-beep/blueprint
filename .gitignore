@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (für die spätere Implementierung)
+node_modules/
+dist/
+build/
+*.log
+npm-debug.log*
+
+# Env / Secrets
+.env
+.env.local
+.env.*.local
+
+# Claude Code
+.claude/projects/
