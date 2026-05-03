@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-ink text-zinc-100 antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  body {
+    @apply min-h-screen;
+  }
+}

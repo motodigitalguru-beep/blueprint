@@ -1,0 +1,172 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SignupForm from "../components/SignupForm.astro";
+
+const title = "blueprint — stop letting Claude code blind";
+const description =
+  "Plan your project structurally before a single line is written. Then let Claude build the right thing on the first try.";
+---
+
+<Layout title={title} description={description}>
+  <main class="mx-auto max-w-4xl px-6 py-16 sm:py-24">
+    <!-- Brand -->
+    <div class="mb-16 flex items-center gap-2 font-mono text-sm text-zinc-500">
+      <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+      <span>blueprint</span>
+    </div>
+
+    <!-- Hero -->
+    <section class="mb-24">
+      <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05]">
+        Stop letting Claude<br />
+        <span class="text-accent">code blind.</span>
+      </h1>
+      <p class="mt-6 text-lg sm:text-xl text-zinc-400 max-w-2xl leading-relaxed">
+        Plan your project structurally before a single line is written — and let
+        Claude build the right thing on the first try.
+      </p>
+
+      <div class="mt-10">
+        <SignupForm />
+        <p class="mt-3 text-xs text-zinc-500">
+          Early-access beta. No spam. Unsubscribe anytime.
+        </p>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="mb-24">
+      <h2 class="text-sm font-mono uppercase tracking-widest text-zinc-500 mb-6">
+        The problem
+      </h2>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div class="p-6 rounded-xl bg-ink-soft border border-zinc-800">
+          <h3 class="font-semibold text-zinc-100 mb-2">Claude codes on the fly</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            You give it a vague idea, it improvises interfaces, data models, and
+            architecture. Three modules in, things crash and you start
+            refactoring.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-ink-soft border border-zinc-800">
+          <h3 class="font-semibold text-zinc-100 mb-2">Complexity is invisible</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            You can't see upfront how deep the backend reaches, what services
+            you'll need, what's going to take a day vs. a week.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-ink-soft border border-zinc-800">
+          <h3 class="font-semibold text-zinc-100 mb-2">No interface contracts</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Modules collide. Functions don't match. Types are invented twice.
+            Hours are lost reconciling things that should have been specified
+            once.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-ink-soft border border-zinc-800">
+          <h3 class="font-semibold text-zinc-100 mb-2">Hidden constraints bite late</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Hosting refuses your content. Stripe blocks your category. GDPR
+            demands you build a deletion flow you forgot. You discover this in
+            week four.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="mb-24">
+      <h2 class="text-sm font-mono uppercase tracking-widest text-zinc-500 mb-6">
+        How it works
+      </h2>
+      <ol class="space-y-6">
+        <li class="flex gap-5">
+          <span class="font-mono text-2xl text-accent leading-none w-8 shrink-0">01</span>
+          <div>
+            <h3 class="font-semibold text-zinc-100 mb-1">
+              Run <code class="font-mono text-accent">/blueprint</code> in Claude Code
+            </h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Start with an idea, a draft, or an existing repo. The skill
+              analyses what you have and asks only the open questions —
+              adaptive, not a checklist.
+            </p>
+          </div>
+        </li>
+        <li class="flex gap-5">
+          <span class="font-mono text-2xl text-accent leading-none w-8 shrink-0">02</span>
+          <div>
+            <h3 class="font-semibold text-zinc-100 mb-1">Get a structured concept</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Module-oriented breakdown with interface contracts, data model,
+              dependency graph, complexity ratings (S/M/L/XL), risks, hosting,
+              cost and time estimates — written to <code class="font-mono text-zinc-300">./docs/konzept/</code>.
+            </p>
+          </div>
+        </li>
+        <li class="flex gap-5">
+          <span class="font-mono text-2xl text-accent leading-none w-8 shrink-0">03</span>
+          <div>
+            <h3 class="font-semibold text-zinc-100 mb-1">Lock it, then build</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              When the concept is sealed, hand it to Claude. Every module has a
+              contract, every task is ordered, nothing is improvised. Claude
+              builds — module by module — without crashing into itself.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- What you get -->
+    <section class="mb-24">
+      <h2 class="text-sm font-mono uppercase tracking-widest text-zinc-500 mb-6">
+        What lands in your repo
+      </h2>
+      <div class="font-mono text-sm bg-ink-soft border border-zinc-800 rounded-xl p-6 overflow-x-auto">
+        <pre class="text-zinc-400"><span class="text-zinc-500">./docs/konzept/</span>
+├── vision.md
+├── architektur.md
+├── datenbankstruktur.md
+├── module/
+│   ├── auth.md          <span class="text-zinc-600"># with interface contract</span>
+│   ├── profile.md
+│   └── ...
+├── module-graph.md      <span class="text-zinc-600"># build order + deps</span>
+├── aufgaben.md          <span class="text-zinc-600"># Claude's task list</span>
+├── sicherheit.md        <span class="text-zinc-600"># OWASP, GDPR, secrets</span>
+├── tests-und-qualitaet.md
+├── betrieb.md           <span class="text-zinc-600"># CI/CD, logging, audit</span>
+├── risiken.md
+├── hosting-und-tools.md
+├── kosten-und-zeit.md
+└── konzept.json         <span class="text-zinc-600"># machine-readable</span></pre>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="mb-12 p-8 sm:p-12 rounded-2xl bg-gradient-to-br from-ink-soft to-ink border border-zinc-800">
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-3">
+        Be first when the beta opens.
+      </h2>
+      <p class="text-zinc-400 mb-6 max-w-xl">
+        We're building blueprint as a Claude Code skill. Drop your email and
+        you'll be among the first invited.
+      </p>
+      <SignupForm />
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-8 border-t border-zinc-900 text-sm text-zinc-500 flex flex-wrap gap-4 items-center justify-between">
+      <span>© 2026 blueprint</span>
+      <a
+        href="https://github.com/motodigitalguru-beep/blueprint"
+        class="hover:text-zinc-300 transition"
+        target="_blank"
+        rel="noreferrer noopener"
+      >
+        GitHub →
+      </a>
+    </footer>
+  </main>
+</Layout>

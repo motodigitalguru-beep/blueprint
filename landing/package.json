@@ -1,0 +1,24 @@
+{
+  "name": "blueprint-landing",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/tailwind": "^5.1.4",
+    "@astrojs/vercel": "^7.8.2",
+    "astro": "^4.16.18",
+    "resend": "^4.0.1",
+    "tailwindcss": "^3.4.17",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
