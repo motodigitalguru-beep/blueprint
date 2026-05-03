@@ -15,6 +15,19 @@ function json(status: number, body: Record<string, unknown>): Response {
   });
 }
 
+function escapeHtml(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => {
+    switch (c) {
+      case "&": return "&amp;";
+      case "<": return "&lt;";
+      case ">": return "&gt;";
+      case '"': return "&quot;";
+      case "'": return "&#39;";
+      default: return c;
+    }
+  });
+}
+
 export const POST: APIRoute = async ({ request }) => {
   let payload: unknown;
   try {
@@ -30,35 +43,78 @@ export const POST: APIRoute = async ({ request }) => {
 
   const apiKey = import.meta.env.RESEND_API_KEY;
   const audienceId = import.meta.env.RESEND_AUDIENCE_ID;
+  const fromEmail = import.meta.env.FROM_EMAIL;
+  const notifyEmail = import.meta.env.NOTIFY_EMAIL;
 
-  if (!apiKey || !audienceId) {
-    console.error("Missing RESEND_API_KEY or RESEND_AUDIENCE_ID env var");
+  if (!apiKey || !audienceId || !fromEmail || !notifyEmail) {
+    console.error("Missing required env var(s): RESEND_API_KEY, RESEND_AUDIENCE_ID, FROM_EMAIL, NOTIFY_EMAIL");
     return json(500, { error: "Server is not configured. Try again later." });
   }
 
   const resend = new Resend(apiKey);
+  const { email } = parsed.data;
 
+  // 1. Add to Resend audience.
   try {
     const { error } = await resend.contacts.create({
-      email: parsed.data.email,
+      email,
       audienceId,
       unsubscribed: false,
     });
 
     if (error) {
-      // Resend returns an error object for things like "already exists".
-      // We treat duplicates as success to avoid leaking list membership.
       const msg = (error.message || "").toLowerCase();
-      if (msg.includes("already") || msg.includes("exists")) {
-        return json(200, { ok: true });
+      const isDuplicate = msg.includes("already") || msg.includes("exists");
+      if (!isDuplicate) {
+        console.error("Resend audience error:", error);
+        return json(502, { error: "Could not subscribe right now. Try again." });
       }
-      console.error("Resend error:", error);
-      return json(502, { error: "Could not subscribe right now. Try again." });
+      // Duplicate signup — silent-success. Don't re-send confirmation, don't notify owner.
+      return json(200, { ok: true });
     }
-
-    return json(200, { ok: true });
   } catch (err) {
-    console.error("Unexpected signup error:", err);
+    console.error("Unexpected audience error:", err);
     return json(500, { error: "Something went wrong on our end." });
   }
+
+  // 2. Send confirmation + owner-notification in parallel.
+  // Failures here are logged but don't fail the signup — the contact is already in the list.
+  const fromAddress = `blueprint <${fromEmail}>`;
+  const safeEmail = escapeHtml(email);
+  const ts = new Date().toISOString();
+
+  const [confirmation, notification] = await Promise.allSettled([
+    resend.emails.send({
+      from: fromAddress,
+      to: email,
+      subject: "You're on the blueprint beta list",
+      html: `<p>Hey,</p>
+<p>You're on the blueprint beta list. We'll email you the moment access opens — no spam, no other lists.</p>
+<p>If you didn't sign up, just ignore this — your address (${safeEmail}) won't be used for anything else.</p>
+<p>— blueprint</p>`,
+      text: `Hey,
+
+You're on the blueprint beta list. We'll email you the moment access opens — no spam, no other lists.
+
+If you didn't sign up, just ignore this — your address (${email}) won't be used for anything else.
+
+— blueprint`,
+    }),
+    resend.emails.send({
+      from: fromAddress,
+      to: notifyEmail,
+      subject: `New blueprint signup: ${email}`,
+      html: `<p>New beta signup: <strong>${safeEmail}</strong></p><p>${ts}</p>`,
+      text: `New beta signup: ${email}\n${ts}`,
+    }),
+  ]);
+
+  if (confirmation.status === "rejected") {
+    console.error("Confirmation email failed:", confirmation.reason);
+  }
+  if (notification.status === "rejected") {
+    console.error("Notification email failed:", notification.reason);
+  }
+
+  return json(200, { ok: true });
 };
