@@ -1,0 +1,119 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const title = "Datenschutzerklärung — blueprint";
+const description = "Informationen zur Verarbeitung personenbezogener Daten gemäß DSGVO.";
+---
+
+<Layout title={title} description={description}>
+  <main class="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 mb-12 font-mono text-sm text-zinc-500 hover:text-zinc-300 transition"
+    >
+      ← back
+    </a>
+
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-12">Datenschutzerklärung</h1>
+
+    <section class="mb-10">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">1. Verantwortlicher</h2>
+      <p class="text-zinc-300 leading-relaxed">
+        Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br />
+        [Vorname Nachname], [Straße Hausnummer], [PLZ Ort], [Land]<br />
+        E-Mail: [deine@email.de]
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">2. Erhobene Daten</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+        Wenn du dich über das Beta-Anmeldeformular einträgst, verarbeiten wir folgende personenbezogene Daten:
+      </p>
+      <ul class="list-disc list-inside text-zinc-400 text-sm leading-relaxed space-y-1 ml-2">
+        <li>E-Mail-Adresse</li>
+        <li>Zeitpunkt der Anmeldung</li>
+      </ul>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">3. Zweck und Rechtsgrundlage</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        <span class="text-zinc-300 font-medium">Zweck:</span> Versand einer Bestätigungs-E-Mail sowie einer Benachrichtigung, sobald die blueprint-Beta verfügbar ist.<br />
+        <span class="text-zinc-300 font-medium">Rechtsgrundlage:</span> Deine Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO. Du kannst die Einwilligung jederzeit widerrufen — siehe Abschnitt 7.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">4. Empfänger / Auftragsverarbeiter</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+        Wir nutzen folgende Dienstleister, die deine Daten in unserem Auftrag verarbeiten:
+      </p>
+      <ul class="list-disc list-inside text-zinc-400 text-sm leading-relaxed space-y-2 ml-2">
+        <li>
+          <span class="text-zinc-300 font-medium">Vercel Inc.</span> (USA) — Hosting der Website.
+          <a
+            href="https://vercel.com/legal/privacy-policy"
+            target="_blank"
+            rel="noreferrer noopener"
+            class="text-accent hover:underline">Datenschutzerklärung Vercel</a>
+        </li>
+        <li>
+          <span class="text-zinc-300 font-medium">Resend, Inc.</span> (USA) — Speicherung der Anmeldung sowie Versand der Bestätigungs- und Benachrichtigungs-E-Mails.
+          <a
+            href="https://resend.com/legal/privacy-policy"
+            target="_blank"
+            rel="noreferrer noopener"
+            class="text-accent hover:underline">Datenschutzerklärung Resend</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">5. Drittlandübermittlung</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        Vercel und Resend haben ihren Sitz in den USA. Die Datenübermittlung erfolgt auf Grundlage des EU-US Data Privacy Frameworks bzw. der EU-Standardvertragsklauseln (Art. 46 DSGVO). Es kann nicht ausgeschlossen werden, dass US-Behörden auf die Daten zugreifen.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">6. Speicherdauer</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        Wir speichern deine E-Mail-Adresse, bis du deine Einwilligung widerrufst (z. B. per E-Mail an die im Impressum genannte Adresse). Nach Beendigung der Beta-Phase werden alle Anmelde-Daten innerhalb von 30 Tagen gelöscht, sofern du nicht aktiv weiteren Kontakt wünschst.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">7. Deine Rechte</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed mb-4">Du hast jederzeit das Recht auf:</p>
+      <ul class="list-disc list-inside text-zinc-400 text-sm leading-relaxed space-y-1 ml-2">
+        <li>Auskunft über deine bei uns gespeicherten Daten (Art. 15 DSGVO)</li>
+        <li>Berichtigung unrichtiger Daten (Art. 16 DSGVO)</li>
+        <li>Löschung deiner Daten (Art. 17 DSGVO) — „Recht auf Vergessenwerden"</li>
+        <li>Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+        <li>Datenübertragbarkeit (Art. 20 DSGVO)</li>
+        <li>Widerruf deiner Einwilligung (Art. 7 Abs. 3 DSGVO)</li>
+        <li>Beschwerde bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO)</li>
+      </ul>
+      <p class="text-zinc-400 text-sm leading-relaxed mt-4">
+        Wende dich zur Ausübung deiner Rechte an die im Impressum genannte E-Mail-Adresse.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">8. Server-Logs</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        Beim Aufruf der Website erfasst unser Hosting-Anbieter Vercel automatisch technische Daten (z. B. IP-Adresse, Browser-Typ, Zeitpunkt des Zugriffs). Diese Daten dienen der Bereitstellung und Sicherheit des Dienstes und werden für maximal 30 Tage gespeichert. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren Betrieb der Website).
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">9. Cookies</h2>
+      <p class="text-zinc-400 text-sm leading-relaxed">
+        Diese Website setzt keine Tracking- oder Marketing-Cookies. Es können technisch notwendige Cookies durch Vercel gesetzt werden, die für den Betrieb der Website erforderlich sind und keiner Einwilligung bedürfen.
+      </p>
+    </section>
+
+    <p class="text-zinc-600 text-xs mt-12">Stand: Mai 2026</p>
+  </main>
+</Layout>
