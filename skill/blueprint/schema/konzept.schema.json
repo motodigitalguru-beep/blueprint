@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/motodigitalguru/blueprint/schema/konzept.schema.json",
+  "title": "Blueprint Konzept",
+  "description": "Schema für ./docs/konzept/konzept.json — maschinenlesbares Spiegelbild des Blueprint-Konzepts. Source of Truth bleiben die Markdown-Dateien.",
+  "type": "object",
+  "required": ["version", "phase", "stand", "plattform", "vision", "awareness", "stack", "module"],
+  "additionalProperties": true,
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Schema-Version, semver-artig.",
+      "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"
+    },
+    "phase": {
+      "enum": ["draft", "locked"]
+    },
+    "stand": {
+      "type": "string",
+      "format": "date",
+      "description": "Letzte Änderung, ISO-Datum."
+    },
+    "lockedAt": {
+      "type": "string",
+      "format": "date",
+      "description": "Nur gesetzt wenn phase=locked."
+    },
+    "plattform": {
+      "type": "object",
+      "required": ["primary"],
+      "description": "Folgenreichste Eingangs-Entscheidung. Bestimmt API-Design, Auth-Modell, Hosting, Distribution, Tests, Kosten.",
+      "properties": {
+        "primary": {
+          "enum": ["web", "web-pwa", "mobile-native", "mobile-cross", "mobile-hybrid", "desktop", "cli", "browser-ext", "bot", "library"]
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "enum": ["web", "web-pwa", "mobile-native", "mobile-cross", "mobile-hybrid", "desktop", "cli", "browser-ext", "bot", "library"]
+          }
+        },
+        "begruendung": {
+          "type": "string",
+          "description": "Warum diese Plattform — was schließt sie ein, was schließt sie aus."
+        },
+        "mobileDetail": {
+          "type": "object",
+          "description": "Nur bei mobile-* Plattformen.",
+          "properties": {
+            "framework": { "type": "string", "description": "z. B. React Native + Expo, Flutter, native Swift+Kotlin, Capacitor" },
+            "iosTarget": { "type": "string" },
+            "androidTarget": { "type": "string" },
+            "otaUpdates": { "type": "boolean" },
+            "pushNotifications": { "type": "boolean" },
+            "appleDevAccount": { "type": "boolean" },
+            "googlePlayAccount": { "type": "boolean" }
+          }
+        },
+        "desktopDetail": {
+          "type": "object",
+          "properties": {
+            "framework": { "enum": ["electron", "tauri", "neutralino", "native"] },
+            "targets": { "type": "array", "items": { "enum": ["macos", "windows", "linux"] } },
+            "codeSigning": { "type": "boolean" },
+            "autoUpdate": { "type": "boolean" }
+          }
+        },
+        "browserExtDetail": {
+          "type": "object",
+          "properties": {
+            "manifestVersion": { "enum": ["v2", "v3"] },
+            "browsers": { "type": "array", "items": { "enum": ["chrome", "firefox", "edge", "safari"] } }
+          }
+        },
+        "botDetail": {
+          "type": "object",
+          "properties": {
+            "platforms": { "type": "array", "items": { "enum": ["discord", "slack", "telegram", "whatsapp", "matrix", "teams", "andere"] } },
+            "interactionModel": { "enum": ["webhook", "long-polling", "websocket"] }
+          }
+        }
+      }
+    },
+    "vision": {
+      "type": "object",
+      "required": ["idee", "problem", "zielgruppe"],
+      "properties": {
+        "idee": { "type": "string", "minLength": 10 },
+        "problem": { "type": "string", "minLength": 10 },
+        "zielgruppe": { "type": "string", "minLength": 5 },
+        "outOfScope": { "type": "array", "items": { "type": "string" } },
+        "erfolgsKriterium": { "type": "string" },
+        "i18n": { "type": "array", "items": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" } }
+      }
+    },
+    "awareness": {
+      "type": "object",
+      "required": ["adult"],
+      "properties": {
+        "adult": { "type": "boolean" },
+        "userDataDsgvo": { "type": "boolean" },
+        "payment": { "type": "boolean" },
+        "minors": { "type": "boolean", "description": "Zielgruppe enthält Minderjährige." }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "required": ["begruendung"],
+      "properties": {
+        "frontend": { "type": "string" },
+        "backend": { "type": "string" },
+        "database": { "type": "string" },
+        "auth": { "type": "string" },
+        "andere": { "type": "array", "items": { "type": "string" } },
+        "begruendung": { "type": "string", "minLength": 20 },
+        "verworfen": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "warum"],
+            "properties": {
+              "name": { "type": "string" },
+              "warum": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "hosting": {
+      "type": "object",
+      "properties": {
+        "primary": { "type": "string" },
+        "datenbank": { "type": "string" },
+        "andere": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "performanceBudgets": {
+      "type": "object",
+      "properties": {
+        "pageLoad": { "type": "string" },
+        "apiResponse": { "type": "string" },
+        "weiteres": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "a11y": { "type": "string", "description": "z. B. 'WCAG AA' oder 'nicht relevant'." },
+    "browserSupport": { "type": "array", "items": { "type": "string" } },
+    "datenbank": {
+      "type": "object",
+      "properties": {
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "felder"],
+            "properties": {
+              "name": { "type": "string" },
+              "felder": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "typ"],
+                  "properties": {
+                    "name": { "type": "string" },
+                    "typ": { "type": "string" },
+                    "constraints": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              },
+              "indizes": { "type": "array", "items": { "type": "string" } },
+              "relationen": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "module": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/module" }
+    },
+    "modulgraph": {
+      "type": "object",
+      "properties": {
+        "kanten": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "art": { "enum": ["pflicht", "optional"] }
+            }
+          }
+        },
+        "bauReihenfolge": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "risiken": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/risiko" }
+    },
+    "sicherheit": {
+      "type": "object",
+      "properties": {
+        "authMethode": { "type": "string" },
+        "secrets": { "type": "string" },
+        "rateLimiting": { "type": "string" },
+        "dsgvoDaten": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["was", "wo", "speicherdauer", "loeschpfad"],
+            "properties": {
+              "was": { "type": "string" },
+              "wo": { "type": "string" },
+              "speicherdauer": { "type": "string" },
+              "loeschpfad": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "tests": {
+      "type": "object",
+      "properties": {
+        "coverageErwartung": { "type": "string" },
+        "fehlerbehandlungsKonvention": { "type": "string" },
+        "lintSetup": { "type": "string" }
+      }
+    },
+    "betrieb": {
+      "type": "object",
+      "properties": {
+        "ciCd": { "type": "string" },
+        "logging": { "type": "string" },
+        "errorTracking": { "type": "string" },
+        "healthChecks": { "type": "string" },
+        "backup": { "type": "string" },
+        "auditLog": { "type": "string" }
+      }
+    },
+    "kostenUndZeit": {
+      "type": "object",
+      "properties": {
+        "gesamtScore": { "enum": ["S", "M", "L", "XL"] },
+        "geschaetzteWochen": { "type": "string" },
+        "proModul": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slug", "score"],
+            "properties": {
+              "slug": { "type": "string" },
+              "score": { "enum": ["S", "M", "L", "XL"] },
+              "wochen": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "description": "Pflicht bei awareness.adult=true oder bei User-Daten.",
+      "properties": {
+        "impressum": { "type": "boolean" },
+        "datenschutz": { "type": "boolean" },
+        "cookieBanner": { "type": "boolean" },
+        "agb": { "type": "boolean" },
+        "altersverifikation": { "type": "string" },
+        "contentModeration": { "type": "string" },
+        "us2257": { "type": "boolean" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "phase": { "const": "locked" } },
+        "required": ["phase"]
+      },
+      "then": {
+        "required": [
+          "version", "phase", "stand", "lockedAt",
+          "plattform", "vision", "awareness", "stack", "hosting",
+          "module", "modulgraph", "risiken",
+          "sicherheit", "tests", "betrieb", "kostenUndZeit"
+        ],
+        "properties": {
+          "module": {
+            "type": "array",
+            "items": {
+              "required": [
+                "schnittstellenVertrag", "abhaengigkeiten",
+                "interneFunktionen", "sicherheit", "tests", "logging"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "awareness": { "properties": { "adult": { "const": true } }, "required": ["adult"] } },
+        "required": ["awareness"]
+      },
+      "then": { "required": ["compliance"] }
+    }
+  ],
+  "$defs": {
+    "module": {
+      "type": "object",
+      "required": ["slug", "name", "zweck", "komplexitaet"],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "Lowercase ASCII, Bindestriche."
+        },
+        "name": { "type": "string" },
+        "zweck": { "type": "string", "minLength": 10 },
+        "komplexitaet": { "enum": ["S", "M", "L", "XL"] },
+        "komplexitaetBegruendung": { "type": "string" },
+        "abhaengigkeiten": {
+          "type": "object",
+          "properties": {
+            "pflicht": { "type": "array", "items": { "type": "string" } },
+            "optional": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "schnittstellenVertrag": {
+          "type": "object",
+          "required": ["gibt", "erwartet"],
+          "properties": {
+            "gibt": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/schnittstellenItem" }
+            },
+            "erwartet": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/schnittstellenItem" }
+            }
+          }
+        },
+        "interneFunktionen": { "type": "array", "items": { "type": "string" } },
+        "sicherheit": { "type": "array", "items": { "type": "string" } },
+        "tests": { "type": "array", "items": { "type": "string" } },
+        "logging": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "schnittstellenItem": {
+      "type": "object",
+      "required": ["art", "name"],
+      "properties": {
+        "art": { "enum": ["funktion", "event", "tabelle", "endpoint", "datei", "queue"] },
+        "name": { "type": "string" },
+        "signatur": { "type": "string" },
+        "beschreibung": { "type": "string" }
+      }
+    },
+    "risiko": {
+      "type": "object",
+      "required": ["beschreibung", "schwere"],
+      "properties": {
+        "kategorie": { "enum": ["kopplung", "extern", "regulatorisch", "content", "performance", "betrieb", "sonstiges"] },
+        "beschreibung": { "type": "string", "minLength": 10 },
+        "schwere": { "enum": ["niedrig", "mittel", "hoch", "kritisch"] },
+        "betroffeneModule": { "type": "array", "items": { "type": "string" } },
+        "minderung": { "type": "string" },
+        "akzeptiert": { "type": "boolean", "description": "Bewusst akzeptiertes Risiko." }
+      }
+    }
+  }
+}

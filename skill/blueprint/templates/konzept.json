@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "phase": "{{phase}}",
+  "stand": "{{stand}}",
+  "lockedAt": null,
+  "plattform": {
+    "primary": "{{plattform.primary}}",
+    "secondary": [],
+    "begruendung": "{{plattform.begruendung}}"
+  },
+  "vision": {
+    "idee": "{{idee}}",
+    "problem": "{{problem}}",
+    "zielgruppe": "{{zielgruppe}}",
+    "outOfScope": [],
+    "erfolgsKriterium": "{{erfolgsKriterium}}",
+    "i18n": []
+  },
+  "awareness": {
+    "adult": false,
+    "userDataDsgvo": true,
+    "payment": false,
+    "minors": false
+  },
+  "stack": {
+    "frontend": "{{stack.frontend}}",
+    "backend": "{{stack.backend}}",
+    "database": "{{stack.database}}",
+    "auth": "{{stack.auth}}",
+    "andere": [],
+    "begruendung": "{{stack.begruendung}}",
+    "verworfen": []
+  },
+  "hosting": {
+    "primary": "{{hosting.primary}}",
+    "datenbank": "{{hosting.datenbank}}",
+    "andere": []
+  },
+  "performanceBudgets": {
+    "pageLoad": "",
+    "apiResponse": "",
+    "weiteres": []
+  },
+  "a11y": "",
+  "browserSupport": [],
+  "datenbank": {
+    "entities": []
+  },
+  "module": [],
+  "modulgraph": {
+    "kanten": [],
+    "bauReihenfolge": []
+  },
+  "risiken": [],
+  "sicherheit": {
+    "authMethode": "",
+    "secrets": "",
+    "rateLimiting": "",
+    "dsgvoDaten": []
+  },
+  "tests": {
+    "coverageErwartung": "",
+    "fehlerbehandlungsKonvention": "",
+    "lintSetup": ""
+  },
+  "betrieb": {
+    "ciCd": "",
+    "logging": "",
+    "errorTracking": "",
+    "healthChecks": "",
+    "backup": "",
+    "auditLog": ""
+  },
+  "kostenUndZeit": {
+    "gesamtScore": "",
+    "geschaetzteWochen": "",
+    "proModul": []
+  }
+}

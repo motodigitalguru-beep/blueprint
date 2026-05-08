@@ -1,0 +1,62 @@
+# Adult-/NSFW-Awareness-Trigger
+# Eine Zeile = ein Keyword (case-insensitive Match auf Input/README/package.json).
+# Treffer löst Ja/Nein-Frage an User aus, kein automatischer Mode-Switch.
+# Halte die Liste schlank — lieber falsch-negativ und nachfragen, als false-positive bei harmlosen Begriffen.
+
+# Direkte Begriffe
+adult
+nsfw
+porn
+porno
+erotik
+erotic
+escort
+sexcam
+camgirl
+camboy
+onlyfans
+fansly
+fanvue
+fancentro
+clip4sale
+manyvids
+chaturbate
+stripchat
+
+# Fetisch / Kink
+fetish
+fetisch
+bdsm
+kink
+findom
+
+# Toy / Live
+sextoy
+livecam
+live-cam
+
+# UGC mit hohem Adult-Risiko (immer nachfragen)
+content-creator
+creator-platform
+subscription-content
+paid-content
+premium-content
+
+# Payment-Anbieter, die fast ausschließlich Adult bedienen
+ccbill
+segpay
+verotel
+epoch
+netbilling
+
+# Werbe-Netzwerke, die fast ausschließlich Adult bedienen
+trafficjunky
+exoclick
+juicyads
+adsterra-adult
+plugrush
+
+# Hosting, das explizit Adult-friendly bewirbt
+mojohost
+v-hosting
+adultvps

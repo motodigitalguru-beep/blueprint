@@ -1,0 +1,17 @@
+{
+  "name": "blueprint-skill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-contained dependencies for the /blueprint Claude Code skill (validation only).",
+  "license": "MIT",
+  "author": "Motodigitalguru",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "cross-check": "node scripts/cross-check.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}
