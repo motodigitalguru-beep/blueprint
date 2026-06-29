@@ -161,13 +161,45 @@ func cmdList() error {
 func cmdRequest(args []string) error {
 	fs := flag.NewFlagSet("request", flag.ContinueOnError)
 	purpose := fs.String("purpose", "", "purpose for access")
+	tool := fs.String("tool", "manual", "requesting tool")
 	if err := fs.Parse(normalizeInterspersedFlags(args)); err != nil {
 		return err
 	}
 	if fs.NArg() != 1 || *purpose == "" {
 		return fmt.Errorf("usage: ki-tresor request <entry-id> --purpose <text>")
 	}
-	return fmt.Errorf("request command will be implemented in Task 4")
+	entryID := fs.Arg(0)
+	path, err := vault.DefaultPath()
+	if err != nil {
+		return err
+	}
+	password, err := readSecret("Master password: ")
+	if err != nil {
+		return err
+	}
+	data, err := vault.Load(path, password)
+	if err != nil {
+		return err
+	}
+	entry := findEntry(data, entryID)
+	if entry == nil {
+		return fmt.Errorf("entry %q not found", entryID)
+	}
+	fmt.Printf("%s wants to use %q.\nPurpose: %s\nAllow? [y/N]: ", *tool, entry.Name, *purpose)
+	answer, err := readLine("")
+	if err != nil {
+		return err
+	}
+	allowed := strings.EqualFold(answer, "y") || strings.EqualFold(answer, "yes")
+	data.Audit = append(data.Audit, vault.NewAuditEvent("request", *entry, *purpose, allowed, *tool))
+	if err := vault.Save(path, password, data); err != nil {
+		return err
+	}
+	if !allowed {
+		return fmt.Errorf("access denied")
+	}
+	fmt.Println("Access approved for this request.")
+	return nil
 }
 
 func cmdRun(args []string) error {
@@ -175,7 +207,29 @@ func cmdRun(args []string) error {
 }
 
 func cmdAudit() error {
-	return fmt.Errorf("audit command will be implemented in Task 4")
+	path, err := vault.DefaultPath()
+	if err != nil {
+		return err
+	}
+	password, err := readSecret("Master password: ")
+	if err != nil {
+		return err
+	}
+	data, err := vault.Load(path, password)
+	if err != nil {
+		return err
+	}
+	for _, event := range data.Audit {
+		fmt.Printf("%s\t%s\t%s\tallowed=%t\tpurpose=%s\ttool=%s\n",
+			event.Time.Format("2006-01-02T15:04:05Z"),
+			event.Action,
+			event.EntryName,
+			event.Allowed,
+			event.Purpose,
+			event.Tool,
+		)
+	}
+	return nil
 }
 
 func newStdinScanner() *bufio.Scanner {
