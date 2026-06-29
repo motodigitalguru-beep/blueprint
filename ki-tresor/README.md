@@ -30,3 +30,17 @@ KI_TRESOR_URL
 ```
 
 Only run trusted commands. A command can still print the secret if it is designed to do so. Later versions should add stricter command policies and redacted output filtering.
+
+## Build
+
+```bash
+go build -o ki-tresor ./cmd/ki-tresor
+```
+
+Cross-platform builds can be produced with `GOOS` and `GOARCH`, for example:
+
+```bash
+GOOS=windows GOARCH=amd64 go build -o ki-tresor.exe ./cmd/ki-tresor
+GOOS=darwin GOARCH=arm64 go build -o ki-tresor-macos-arm64 ./cmd/ki-tresor
+GOOS=linux GOARCH=amd64 go build -o ki-tresor-linux-amd64 ./cmd/ki-tresor
+```
