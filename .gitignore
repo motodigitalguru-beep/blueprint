@@ -27,3 +27,6 @@ npm-debug.log*
 
 # Local isolated worktrees
 .worktrees/
+
+# Brainstorming mockups
+.superpowers/
