@@ -1,9 +1,16 @@
 package main
 
 import (
+	"bufio"
+	"flag"
 	"fmt"
 	"os"
+	"strings"
+
+	"ki-tresor/internal/vault"
 )
+
+var stdinScanner = bufio.NewScanner(os.Stdin)
 
 func main() {
 	if len(os.Args) < 2 {
@@ -11,23 +18,141 @@ func main() {
 		os.Exit(1)
 	}
 
+	var err error
 	switch os.Args[1] {
 	case "init":
-		fmt.Println("init command is not implemented yet")
+		err = cmdInit()
 	case "add":
-		fmt.Println("add command is not implemented yet")
+		err = cmdAdd()
 	case "list":
-		fmt.Println("list command is not implemented yet")
+		err = cmdList()
 	case "request":
-		fmt.Println("request command is not implemented yet")
+		err = cmdRequest(os.Args[2:])
 	case "run":
-		fmt.Println("run command is not implemented yet")
+		err = cmdRun(os.Args[2:])
 	case "audit":
-		fmt.Println("audit command is not implemented yet")
+		err = cmdAudit()
 	default:
 		printUsage()
 		os.Exit(1)
 	}
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
+		os.Exit(1)
+	}
+}
+
+func cmdInit() error {
+	path, err := vault.DefaultPath()
+	if err != nil {
+		return err
+	}
+	if _, err := os.Stat(path); err == nil {
+		return fmt.Errorf("vault already exists at %s", path)
+	}
+	password := readLine("Master password: ")
+	confirm := readLine("Repeat master password: ")
+	if password != confirm {
+		return fmt.Errorf("master passwords do not match")
+	}
+	if err := vault.Save(path, password, vault.VaultData{Version: 1}); err != nil {
+		return err
+	}
+	fmt.Printf("Created vault at %s\n", path)
+	return nil
+}
+
+func cmdAdd() error {
+	path, err := vault.DefaultPath()
+	if err != nil {
+		return err
+	}
+	password := readLine("Master password: ")
+	data, err := vault.Load(path, password)
+	if err != nil {
+		return err
+	}
+	entry := vault.Entry{
+		ID:          slug(readLine("ID: ")),
+		Name:        readLine("Name: "),
+		Category:    readLine("Category: "),
+		URL:         readLine("URL or host: "),
+		Username:    readLine("Username: "),
+		Secret:      readLine("Password or API key: "),
+		Notes:       readLine("Notes: "),
+		ProjectName: readLine("Project or customer: "),
+	}
+	if entry.ID == "" || entry.Name == "" || entry.Secret == "" {
+		return fmt.Errorf("id, name, and secret are required")
+	}
+	if findEntry(data, entry.ID) != nil {
+		return fmt.Errorf("entry id %q already exists", entry.ID)
+	}
+	data.Entries = append(data.Entries, entry)
+	if err := vault.Save(path, password, data); err != nil {
+		return err
+	}
+	fmt.Printf("Saved entry %q\n", entry.Name)
+	return nil
+}
+
+func cmdList() error {
+	path, err := vault.DefaultPath()
+	if err != nil {
+		return err
+	}
+	password := readLine("Master password: ")
+	data, err := vault.Load(path, password)
+	if err != nil {
+		return err
+	}
+	for _, entry := range data.Entries {
+		fmt.Printf("%s\t%s\t%s\t%s\n", entry.ID, entry.Name, entry.Category, entry.URL)
+	}
+	return nil
+}
+
+func cmdRequest(args []string) error {
+	fs := flag.NewFlagSet("request", flag.ContinueOnError)
+	purpose := fs.String("purpose", "", "purpose for access")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 1 || *purpose == "" {
+		return fmt.Errorf("usage: ki-tresor request <entry-id> --purpose <text>")
+	}
+	return fmt.Errorf("request command will be implemented in Task 4")
+}
+
+func cmdRun(args []string) error {
+	return fmt.Errorf("run command will be implemented in Task 5")
+}
+
+func cmdAudit() error {
+	return fmt.Errorf("audit command will be implemented in Task 4")
+}
+
+func readLine(label string) string {
+	fmt.Print(label)
+	if !stdinScanner.Scan() {
+		return ""
+	}
+	return strings.TrimSpace(stdinScanner.Text())
+}
+
+func slug(value string) string {
+	value = strings.TrimSpace(strings.ToLower(value))
+	value = strings.ReplaceAll(value, " ", "-")
+	return value
+}
+
+func findEntry(data vault.VaultData, id string) *vault.Entry {
+	for i := range data.Entries {
+		if data.Entries[i].ID == id {
+			return &data.Entries[i]
+		}
+	}
+	return nil
 }
 
 func printUsage() {
@@ -37,7 +162,7 @@ Usage:
   ki-tresor init
   ki-tresor add
   ki-tresor list
-  ki-tresor request <name> --purpose <text>
-  ki-tresor run <name> --purpose <text> -- <command>
+  ki-tresor request <entry-id> --purpose <text>
+  ki-tresor run <entry-id> --purpose <text> -- <command>
   ki-tresor audit`)
 }
