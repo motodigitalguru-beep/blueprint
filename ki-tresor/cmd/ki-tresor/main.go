@@ -161,7 +161,7 @@ func cmdList() error {
 func cmdRequest(args []string) error {
 	fs := flag.NewFlagSet("request", flag.ContinueOnError)
 	purpose := fs.String("purpose", "", "purpose for access")
-	if err := fs.Parse(args); err != nil {
+	if err := fs.Parse(normalizeInterspersedFlags(args)); err != nil {
 		return err
 	}
 	if fs.NArg() != 1 || *purpose == "" {
@@ -219,6 +219,24 @@ func readSecret(label string) (string, error) {
 
 func inputName(label string) string {
 	return strings.TrimSuffix(strings.TrimSpace(label), ":")
+}
+
+func normalizeInterspersedFlags(args []string) []string {
+	var flags []string
+	var positionals []string
+	for i := 0; i < len(args); i++ {
+		arg := args[i]
+		if strings.HasPrefix(arg, "-") {
+			flags = append(flags, arg)
+			if i+1 < len(args) && !strings.HasPrefix(args[i+1], "-") {
+				flags = append(flags, args[i+1])
+				i++
+			}
+			continue
+		}
+		positionals = append(positionals, arg)
+	}
+	return append(flags, positionals...)
 }
 
 func slug(value string) string {
