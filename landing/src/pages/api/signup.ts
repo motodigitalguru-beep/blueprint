@@ -6,6 +6,7 @@ export const prerender = false;
 
 const BodySchema = z.object({
   email: z.string().email().max(254),
+  intent: z.enum(["early-access", "founders-access"]).optional().default("founders-access"),
 });
 
 function json(status: number, body: Record<string, unknown>): Response {
@@ -52,7 +53,8 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const resend = new Resend(apiKey);
-  const { email } = parsed.data;
+  const { email, intent } = parsed.data;
+  const intentLabel = intent === "founders-access" ? "Founders Access" : "Early Access";
 
   // 1. Add to Resend audience.
   try {
@@ -87,15 +89,18 @@ export const POST: APIRoute = async ({ request }) => {
     resend.emails.send({
       from: fromAddress,
       to: email,
-      subject: "Du bist auf der KI-Tresor Early-Access-Liste",
+      subject: `Dein KI-Tresor ${intentLabel} ist vorgemerkt`,
       html: `<p>Hey,</p>
-<p>du bist auf der KI-Tresor Early-Access-Liste. Wir melden uns, sobald der lokale KI-Tresor getestet werden kann — kein Spam, keine fremden Listen.</p>
+<p>du bist fuer den KI-Tresor ${intentLabel} vorgemerkt. Wir melden uns, sobald der lokale KI-Tresor getestet werden kann — kein Spam, keine fremden Listen.</p>
+<p>Hinweis: Das ist noch keine Zahlung und kein Kaufvertrag. Der geplante Founders-Preis liegt bei 19 Euro.</p>
 <p>Wichtig: Bitte sende uns keine Zugangsdaten, Passwoerter, API-Keys oder Recovery-Codes per E-Mail oder Formular.</p>
 <p>Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adresse (${safeEmail}) wird fuer nichts anderes genutzt.</p>
 <p>— KI-Tresor</p>`,
       text: `Hey,
 
-du bist auf der KI-Tresor Early-Access-Liste. Wir melden uns, sobald der lokale KI-Tresor getestet werden kann — kein Spam, keine fremden Listen.
+du bist fuer den KI-Tresor ${intentLabel} vorgemerkt. Wir melden uns, sobald der lokale KI-Tresor getestet werden kann — kein Spam, keine fremden Listen.
+
+Hinweis: Das ist noch keine Zahlung und kein Kaufvertrag. Der geplante Founders-Preis liegt bei 19 Euro.
 
 Wichtig: Bitte sende uns keine Zugangsdaten, Passwoerter, API-Keys oder Recovery-Codes per E-Mail oder Formular.
 
@@ -106,9 +111,9 @@ Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adre
     resend.emails.send({
       from: fromAddress,
       to: notifyEmail,
-      subject: `New KI-Tresor signup: ${email}`,
-      html: `<p>New KI-Tresor signup: <strong>${safeEmail}</strong></p><p>${ts}</p>`,
-      text: `New KI-Tresor signup: ${email}\n${ts}`,
+      subject: `New KI-Tresor ${intentLabel}: ${email}`,
+      html: `<p>New KI-Tresor ${intentLabel}: <strong>${safeEmail}</strong></p><p>${ts}</p>`,
+      text: `New KI-Tresor ${intentLabel}: ${email}\n${ts}`,
     }),
   ]);
 

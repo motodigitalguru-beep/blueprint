@@ -1,21 +1,32 @@
 ---
+interface Props {
+  intent?: "early-access" | "founders-access";
+}
+
+const { intent = "founders-access" } = Astro.props;
 ---
 
-<form id="signup-form" class="flex flex-col sm:flex-row gap-3 max-w-xl">
-  <input
-    type="email"
-    name="email"
-    required
-    autocomplete="email"
-    placeholder="du@beispiel.de"
-    class="flex-1 px-4 py-3 rounded-lg bg-ink-soft border border-zinc-800 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition"
-  />
-  <button
-    type="submit"
-    class="px-6 py-3 rounded-lg bg-accent hover:bg-accent-glow text-white font-medium transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
-  >
-    Early Access sichern
-  </button>
+<form id="signup-form" class="max-w-xl">
+  <input type="hidden" name="intent" value={intent} />
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <input
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      placeholder="du@beispiel.de"
+      class="flex-1 rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+    />
+    <button
+      type="submit"
+      class="whitespace-nowrap rounded-lg bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-glow disabled:cursor-not-allowed disabled:opacity-50"
+    >
+      Founders Access reservieren
+    </button>
+  </div>
+  <p class="mt-3 text-xs leading-relaxed text-zinc-500">
+    19 Euro Founders Access. Noch keine Zahlung, kein Kaufvertrag, keine Zugangsdaten eingeben.
+  </p>
 </form>
 
 <p id="signup-message" class="mt-3 text-sm min-h-[1.25rem]" aria-live="polite"></p>
@@ -35,13 +46,14 @@
       button.disabled = true;
       message.textContent = "";
       message.className = "mt-3 text-sm min-h-[1.25rem] text-zinc-400";
-      message.textContent = "Submitting…";
+      message.textContent = "Reservierung wird gesendet...";
 
       try {
+        const intent = formData.get("intent")?.toString().trim() || "founders-access";
         const res = await fetch("/api/signup", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, intent }),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
@@ -49,7 +61,7 @@
         }
         form.reset();
         message.className = "mt-3 text-sm min-h-[1.25rem] text-emerald-400";
-        message.textContent = "Du bist auf der Liste. Wir melden uns, wenn der KI-Tresor Early Access startet.";
+        message.textContent = "Dein Founders-Platz ist vorgemerkt. Wir melden uns mit den naechsten Schritten.";
       } catch (err) {
         const msg = err instanceof Error ? err.message : "Something went wrong";
         message.className = "mt-3 text-sm min-h-[1.25rem] text-red-400";
