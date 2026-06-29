@@ -37,6 +37,22 @@ Targets Vercel via `@astrojs/vercel`.
 1. Import the `landing/` directory as a Vercel project.
 2. Set root directory to `landing`.
 3. Add env vars in Vercel: `RESEND_API_KEY`, `RESEND_AUDIENCE_ID`, `FROM_EMAIL`, `NOTIFY_EMAIL`.
+4. Keep the signup form email-only. Do not add fields for passwords, API keys, recovery codes, or customer secrets.
+5. Run `npm run build` before publishing changes.
+
+Suggested production settings:
+
+```text
+Framework preset: Astro
+Root directory: landing
+Build command: npm run build
+Output: handled by @astrojs/vercel
+Node runtime: 20.x
+```
+
+## Data Boundary
+
+The website is only a marketing page, safe simulation, and early-access signup. The local KI-Tresor CLI/Desktop product is where encrypted secret storage happens. The website must not ask visitors to upload or submit real secrets.
 
 ## Stack
 
