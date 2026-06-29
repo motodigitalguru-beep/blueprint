@@ -40,6 +40,12 @@ Targets Vercel via `@astrojs/vercel`.
 4. Keep the signup form email-only. Do not add fields for passwords, API keys, recovery codes, or customer secrets.
 5. Run `npm run build` before publishing changes.
 
+See the broader German launch checklist at:
+
+```text
+../docs/ki-tresor-livegang-checkliste.md
+```
+
 Suggested production settings:
 
 ```text
