@@ -11,6 +11,7 @@ import (
 
 const (
 	fileVersion = 1
+	kdfName     = "argon2id"
 	keyLength   = 32
 	saltLength  = 16
 	nonceLength = 12
@@ -40,7 +41,7 @@ func encryptBytes(password string, plaintext []byte) (encryptedFile, error) {
 	}
 	return encryptedFile{
 		Version:    fileVersion,
-		KDF:        "argon2id",
+		KDF:        kdfName,
 		Salt:       salt,
 		Nonce:      nonce,
 		Ciphertext: gcm.Seal(nil, nonce, plaintext, nil),
@@ -48,8 +49,8 @@ func encryptBytes(password string, plaintext []byte) (encryptedFile, error) {
 }
 
 func decryptBytes(password string, file encryptedFile) ([]byte, error) {
-	if file.Version != fileVersion {
-		return nil, fmt.Errorf("unsupported vault version %d", file.Version)
+	if err := validateEncryptedFile(file); err != nil {
+		return nil, err
 	}
 	key := deriveKey(password, file.Salt)
 	block, err := aes.NewCipher(key)
@@ -60,11 +61,30 @@ func decryptBytes(password string, file encryptedFile) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	if len(file.Ciphertext) < gcm.Overhead() {
+		return nil, fmt.Errorf("malformed vault ciphertext")
+	}
 	plaintext, err := gcm.Open(nil, file.Nonce, file.Ciphertext, nil)
 	if err != nil {
 		return nil, fmt.Errorf("could not decrypt vault")
 	}
 	return plaintext, nil
+}
+
+func validateEncryptedFile(file encryptedFile) error {
+	if file.Version != fileVersion {
+		return fmt.Errorf("unsupported vault version %d", file.Version)
+	}
+	if file.KDF != kdfName {
+		return fmt.Errorf("unsupported vault kdf %q", file.KDF)
+	}
+	if len(file.Salt) != saltLength {
+		return fmt.Errorf("malformed vault salt")
+	}
+	if len(file.Nonce) != nonceLength {
+		return fmt.Errorf("malformed vault nonce")
+	}
+	return nil
 }
 
 func randomBytes(length int) ([]byte, error) {
