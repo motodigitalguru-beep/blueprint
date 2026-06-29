@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"os/exec"
 	"strings"
 
 	"golang.org/x/term"
@@ -207,7 +208,70 @@ func cmdRequest(args []string) error {
 }
 
 func cmdRun(args []string) error {
-	return fmt.Errorf("run command will be implemented in Task 5")
+	requestArgs, commandArgs, hasCommand := splitCommandArgs(args)
+	if !hasCommand || len(commandArgs) == 0 {
+		return fmt.Errorf("usage: ki-tresor run <entry-id> --purpose <text> [--tool <tool>] -- <command>")
+	}
+
+	fs := flag.NewFlagSet("run", flag.ContinueOnError)
+	purpose := fs.String("purpose", "", "purpose for access")
+	tool := fs.String("tool", "manual", "requesting tool")
+	if err := fs.Parse(normalizeInterspersedFlags(requestArgs)); err != nil {
+		return err
+	}
+	if fs.NArg() != 1 || strings.TrimSpace(*purpose) == "" {
+		return fmt.Errorf("usage: ki-tresor run <entry-id> --purpose <text> [--tool <tool>] -- <command>")
+	}
+	entryID := fs.Arg(0)
+
+	path, err := vault.DefaultPath()
+	if err != nil {
+		return err
+	}
+	password, err := readSecret("Master password: ")
+	if err != nil {
+		return err
+	}
+	data, err := vault.Load(path, password)
+	if err != nil {
+		return err
+	}
+	entry := findEntry(data, entryID)
+	if entry == nil {
+		return fmt.Errorf("entry %q not found", entryID)
+	}
+
+	fmt.Printf("%s wants to run a command with %q.\nPurpose: %s\nCommand: %s\nAllow? [y/N]: ",
+		vault.CleanAuditText(*tool),
+		vault.CleanAuditText(entry.Name),
+		vault.CleanAuditText(*purpose),
+		vault.CleanAuditText(displayCommand(commandArgs)),
+	)
+	answer, err := readLine("")
+	if err != nil {
+		return err
+	}
+	allowed := strings.EqualFold(answer, "y") || strings.EqualFold(answer, "yes")
+	data.Audit = append(data.Audit, vault.NewAuditEvent("run", *entry, *purpose, allowed, *tool))
+	if err := vault.Save(path, password, data); err != nil {
+		return err
+	}
+	if !allowed {
+		return fmt.Errorf("access denied")
+	}
+
+	cmd := exec.Command(commandArgs[0], commandArgs[1:]...)
+	cmd.Stdin = os.Stdin
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	cmd.Env = append(os.Environ(),
+		"KI_TRESOR_ENTRY_ID="+entry.ID,
+		"KI_TRESOR_ENTRY_NAME="+entry.Name,
+		"KI_TRESOR_USERNAME="+entry.Username,
+		"KI_TRESOR_SECRET="+entry.Secret,
+		"KI_TRESOR_URL="+entry.URL,
+	)
+	return cmd.Run()
 }
 
 func cmdAudit() error {
@@ -296,6 +360,27 @@ func normalizeInterspersedFlags(args []string) []string {
 		positionals = append(positionals, arg)
 	}
 	return append(flags, positionals...)
+}
+
+func splitCommandArgs(args []string) ([]string, []string, bool) {
+	for i, arg := range args {
+		if arg == "--" {
+			return args[:i], args[i+1:], true
+		}
+	}
+	return args, nil, false
+}
+
+func displayCommand(args []string) string {
+	parts := make([]string, 0, len(args))
+	for _, arg := range args {
+		if arg == "" || strings.ContainsAny(arg, " \t\r\n") {
+			parts = append(parts, fmt.Sprintf("%q", arg))
+			continue
+		}
+		parts = append(parts, arg)
+	}
+	return strings.Join(parts, " ")
 }
 
 func slug(value string) string {

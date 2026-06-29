@@ -14,3 +14,19 @@ ki-tresor request "Plesk Kunde A" --purpose "Deployment vorbereiten"
 ki-tresor run "Plesk Kunde A" --purpose "Deployment vorbereiten" -- ./deploy-script
 ki-tresor audit
 ```
+
+## Security Boundary
+
+The prototype does not reveal secrets through `list`, `request`, or `audit`.
+
+The `run` command passes the selected secret to a child process through environment variables:
+
+```text
+KI_TRESOR_ENTRY_ID
+KI_TRESOR_ENTRY_NAME
+KI_TRESOR_USERNAME
+KI_TRESOR_SECRET
+KI_TRESOR_URL
+```
+
+Only run trusted commands. A command can still print the secret if it is designed to do so. Later versions should add stricter command policies and redacted output filtering.
