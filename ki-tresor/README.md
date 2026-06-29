@@ -10,8 +10,8 @@ The prototype does not print stored passwords or API keys. Secrets are only pass
 ki-tresor init
 ki-tresor add
 ki-tresor list
-ki-tresor request "Plesk Kunde A" --purpose "Deployment vorbereiten"
-ki-tresor run "Plesk Kunde A" --purpose "Deployment vorbereiten" -- ./deploy-script
+ki-tresor request plesk-kunde-a --purpose "Deployment vorbereiten"
+ki-tresor run plesk-kunde-a --purpose "Deployment vorbereiten" -- ./deploy-script
 ki-tresor audit
 ```
 
