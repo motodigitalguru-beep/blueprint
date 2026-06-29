@@ -185,7 +185,11 @@ func cmdRequest(args []string) error {
 	if entry == nil {
 		return fmt.Errorf("entry %q not found", entryID)
 	}
-	fmt.Printf("%s wants to use %q.\nPurpose: %s\nAllow? [y/N]: ", *tool, entry.Name, *purpose)
+	fmt.Printf("%s wants to use %q.\nPurpose: %s\nAllow? [y/N]: ",
+		vault.CleanAuditText(*tool),
+		vault.CleanAuditText(entry.Name),
+		vault.CleanAuditText(*purpose),
+	)
 	answer, err := readLine("")
 	if err != nil {
 		return err
@@ -220,13 +224,14 @@ func cmdAudit() error {
 		return err
 	}
 	for _, event := range data.Audit {
-		fmt.Printf("%s\t%s\t%s\tallowed=%t\tpurpose=%s\ttool=%s\n",
+		fmt.Printf("%s\t%s\t%s\t%s\tallowed=%t\tpurpose=%s\ttool=%s\n",
 			event.Time.Format("2006-01-02T15:04:05Z"),
-			event.Action,
-			event.EntryName,
+			vault.CleanAuditText(event.Action),
+			vault.CleanAuditText(event.EntryID),
+			vault.CleanAuditText(event.EntryName),
 			event.Allowed,
-			event.Purpose,
-			event.Tool,
+			vault.CleanAuditText(event.Purpose),
+			vault.CleanAuditText(event.Tool),
 		)
 	}
 	return nil
