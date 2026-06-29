@@ -185,6 +185,14 @@ func newStdinScanner() *bufio.Scanner {
 }
 
 func readLine(label string) (string, error) {
+	value, err := readRawLine(label)
+	if err != nil {
+		return "", err
+	}
+	return strings.TrimSpace(value), nil
+}
+
+func readRawLine(label string) (string, error) {
 	fmt.Print(label)
 	if !stdinScanner.Scan() {
 		if err := stdinScanner.Err(); err != nil {
@@ -192,13 +200,13 @@ func readLine(label string) (string, error) {
 		}
 		return "", fmt.Errorf("read %s: input ended", inputName(label))
 	}
-	return strings.TrimSpace(stdinScanner.Text()), nil
+	return stdinScanner.Text(), nil
 }
 
 func readSecret(label string) (string, error) {
 	fd := int(os.Stdin.Fd())
 	if !term.IsTerminal(fd) {
-		return readLine(label)
+		return readRawLine(label)
 	}
 	fmt.Print(label)
 	password, err := term.ReadPassword(fd)
@@ -206,7 +214,7 @@ func readSecret(label string) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("read %s: %w", inputName(label), err)
 	}
-	return strings.TrimSpace(string(password)), nil
+	return string(password), nil
 }
 
 func inputName(label string) string {
