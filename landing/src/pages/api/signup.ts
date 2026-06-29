@@ -79,7 +79,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   // 2. Send confirmation + owner-notification in parallel.
   // Failures here are logged but don't fail the signup — the contact is already in the list.
-  const fromAddress = `blueprint <${fromEmail}>`;
+  const fromAddress = `KI-Tresor <${fromEmail}>`;
   const safeEmail = escapeHtml(email);
   const ts = new Date().toISOString();
 
@@ -87,25 +87,28 @@ export const POST: APIRoute = async ({ request }) => {
     resend.emails.send({
       from: fromAddress,
       to: email,
-      subject: "You're on the blueprint beta list",
+      subject: "Du bist auf der KI-Tresor Early-Access-Liste",
       html: `<p>Hey,</p>
-<p>You're on the blueprint beta list. We'll email you the moment access opens — no spam, no other lists.</p>
-<p>If you didn't sign up, just ignore this — your address (${safeEmail}) won't be used for anything else.</p>
-<p>— blueprint</p>`,
+<p>du bist auf der KI-Tresor Early-Access-Liste. Wir melden uns, sobald der lokale KI-Tresor getestet werden kann — kein Spam, keine fremden Listen.</p>
+<p>Wichtig: Bitte sende uns keine Zugangsdaten, Passwoerter, API-Keys oder Recovery-Codes per E-Mail oder Formular.</p>
+<p>Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adresse (${safeEmail}) wird fuer nichts anderes genutzt.</p>
+<p>— KI-Tresor</p>`,
       text: `Hey,
 
-You're on the blueprint beta list. We'll email you the moment access opens — no spam, no other lists.
+du bist auf der KI-Tresor Early-Access-Liste. Wir melden uns, sobald der lokale KI-Tresor getestet werden kann — kein Spam, keine fremden Listen.
 
-If you didn't sign up, just ignore this — your address (${email}) won't be used for anything else.
+Wichtig: Bitte sende uns keine Zugangsdaten, Passwoerter, API-Keys oder Recovery-Codes per E-Mail oder Formular.
 
-— blueprint`,
+Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adresse (${email}) wird fuer nichts anderes genutzt.
+
+— KI-Tresor`,
     }),
     resend.emails.send({
       from: fromAddress,
       to: notifyEmail,
-      subject: `New blueprint signup: ${email}`,
-      html: `<p>New beta signup: <strong>${safeEmail}</strong></p><p>${ts}</p>`,
-      text: `New beta signup: ${email}\n${ts}`,
+      subject: `New KI-Tresor signup: ${email}`,
+      html: `<p>New KI-Tresor signup: <strong>${safeEmail}</strong></p><p>${ts}</p>`,
+      text: `New KI-Tresor signup: ${email}\n${ts}`,
     }),
   ]);
 

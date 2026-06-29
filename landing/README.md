@@ -1,7 +1,8 @@
-# blueprint — landing page
+# KI-Tresor Landing
 
-Astro landing page for the `/blueprint` Claude Code skill, with a Resend-backed
-beta signup form.
+Astro landing page for KI-Tresor: a local-first approval vault for AI-assisted work. The page includes a safe clickable demo and an early-access signup form.
+
+The web demo is intentionally not a password vault. It does not accept, store, or transmit real passwords, API keys, recovery codes, or other secrets.
 
 ## Setup
 
@@ -9,37 +10,53 @@ beta signup form.
 cd landing
 npm install
 cp .env.example .env
-# fill in RESEND_API_KEY and RESEND_AUDIENCE_ID
+# fill in RESEND_API_KEY, RESEND_AUDIENCE_ID, FROM_EMAIL, and NOTIFY_EMAIL
 npm run dev
 ```
 
 Open http://localhost:4321.
 
+## CLI Prototype
+
+From the repository root, build the local CLI prototype:
+
+```sh
+./scripts/build-ki-tresor.sh
+```
+
+The binary is written to:
+
+```text
+dist/ki-tresor/ki-tresor
+```
+
 ## Deploy
 
 Targets Vercel via `@astrojs/vercel`.
 
-1. Push the parent repo to GitHub (already done)
-2. Import the `landing/` directory as a Vercel project (root directory: `landing`)
-3. Add env vars in Vercel: `RESEND_API_KEY`, `RESEND_AUDIENCE_ID`
+1. Import the `landing/` directory as a Vercel project.
+2. Set root directory to `landing`.
+3. Add env vars in Vercel: `RESEND_API_KEY`, `RESEND_AUDIENCE_ID`, `FROM_EMAIL`, `NOTIFY_EMAIL`.
 
 ## Stack
 
-- Astro 4 (server output, Vercel adapter)
+- Astro 4
 - Tailwind CSS
-- Resend (audience contacts API)
-- Zod (input validation)
+- Resend audience contacts API
+- Zod input validation
 
 ## Structure
 
-```
+```text
 src/
-  layouts/Layout.astro       — base HTML + meta
+  layouts/Layout.astro
   pages/
-    index.astro              — the landing page
-    api/signup.ts            — POST endpoint, validates + adds to Resend audience
+    index.astro
+    impressum.astro
+    datenschutz.astro
+    api/signup.ts
   components/
-    SignupForm.astro         — email form with client-side fetch
+    SignupForm.astro
   styles/global.css
 public/favicon.svg
 ```
