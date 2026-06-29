@@ -7,10 +7,12 @@ import (
 	"os"
 	"strings"
 
+	"golang.org/x/term"
+
 	"ki-tresor/internal/vault"
 )
 
-var stdinScanner = bufio.NewScanner(os.Stdin)
+var stdinScanner = newStdinScanner()
 
 func main() {
 	if len(os.Args) < 2 {
@@ -50,8 +52,14 @@ func cmdInit() error {
 	if _, err := os.Stat(path); err == nil {
 		return fmt.Errorf("vault already exists at %s", path)
 	}
-	password := readLine("Master password: ")
-	confirm := readLine("Repeat master password: ")
+	password, err := readSecret("Master password: ")
+	if err != nil {
+		return err
+	}
+	confirm, err := readSecret("Repeat master password: ")
+	if err != nil {
+		return err
+	}
 	if password != confirm {
 		return fmt.Errorf("master passwords do not match")
 	}
@@ -67,20 +75,55 @@ func cmdAdd() error {
 	if err != nil {
 		return err
 	}
-	password := readLine("Master password: ")
+	password, err := readSecret("Master password: ")
+	if err != nil {
+		return err
+	}
 	data, err := vault.Load(path, password)
 	if err != nil {
 		return err
 	}
+	id, err := readLine("ID: ")
+	if err != nil {
+		return err
+	}
+	name, err := readLine("Name: ")
+	if err != nil {
+		return err
+	}
+	category, err := readLine("Category: ")
+	if err != nil {
+		return err
+	}
+	url, err := readLine("URL or host: ")
+	if err != nil {
+		return err
+	}
+	username, err := readLine("Username: ")
+	if err != nil {
+		return err
+	}
+	secret, err := readSecret("Password or API key: ")
+	if err != nil {
+		return err
+	}
+	notes, err := readLine("Notes: ")
+	if err != nil {
+		return err
+	}
+	projectName, err := readLine("Project or customer: ")
+	if err != nil {
+		return err
+	}
 	entry := vault.Entry{
-		ID:          slug(readLine("ID: ")),
-		Name:        readLine("Name: "),
-		Category:    readLine("Category: "),
-		URL:         readLine("URL or host: "),
-		Username:    readLine("Username: "),
-		Secret:      readLine("Password or API key: "),
-		Notes:       readLine("Notes: "),
-		ProjectName: readLine("Project or customer: "),
+		ID:          slug(id),
+		Name:        name,
+		Category:    category,
+		URL:         url,
+		Username:    username,
+		Secret:      secret,
+		Notes:       notes,
+		ProjectName: projectName,
 	}
 	if entry.ID == "" || entry.Name == "" || entry.Secret == "" {
 		return fmt.Errorf("id, name, and secret are required")
@@ -101,7 +144,10 @@ func cmdList() error {
 	if err != nil {
 		return err
 	}
-	password := readLine("Master password: ")
+	password, err := readSecret("Master password: ")
+	if err != nil {
+		return err
+	}
 	data, err := vault.Load(path, password)
 	if err != nil {
 		return err
@@ -132,12 +178,39 @@ func cmdAudit() error {
 	return fmt.Errorf("audit command will be implemented in Task 4")
 }
 
-func readLine(label string) string {
+func newStdinScanner() *bufio.Scanner {
+	scanner := bufio.NewScanner(os.Stdin)
+	scanner.Buffer(make([]byte, 1024), 1024*1024)
+	return scanner
+}
+
+func readLine(label string) (string, error) {
 	fmt.Print(label)
 	if !stdinScanner.Scan() {
-		return ""
+		if err := stdinScanner.Err(); err != nil {
+			return "", fmt.Errorf("read %s: %w", inputName(label), err)
+		}
+		return "", fmt.Errorf("read %s: input ended", inputName(label))
 	}
-	return strings.TrimSpace(stdinScanner.Text())
+	return strings.TrimSpace(stdinScanner.Text()), nil
+}
+
+func readSecret(label string) (string, error) {
+	fd := int(os.Stdin.Fd())
+	if !term.IsTerminal(fd) {
+		return readLine(label)
+	}
+	fmt.Print(label)
+	password, err := term.ReadPassword(fd)
+	fmt.Println()
+	if err != nil {
+		return "", fmt.Errorf("read %s: %w", inputName(label), err)
+	}
+	return strings.TrimSpace(string(password)), nil
+}
+
+func inputName(label string) string {
+	return strings.TrimSuffix(strings.TrimSpace(label), ":")
 }
 
 func slug(value string) string {
