@@ -2,175 +2,362 @@
 import Layout from "../layouts/Layout.astro";
 import SignupForm from "../components/SignupForm.astro";
 
-const title = "blueprint — stop letting Claude code blind";
+const title = "KI-Tresor — der lokale Freigabe-Tresor fuer KI-Agenten";
 const description =
-  "Plan your project structurally before a single line is written. Then let Claude build the right thing on the first try.";
+  "Speichere Zugangsdaten lokal und gib KI-Agenten nur kontrollierten Zugriff, ohne Passwoerter in Chats zu kopieren.";
+
+const entries = [
+  { id: "openai-api", name: "OpenAI API Key", category: "API", status: "bereit" },
+  { id: "plesk-kunde-a", name: "Plesk Kunde A", category: "Hosting", status: "gesperrt" },
+  { id: "wordpress-wartung", name: "WordPress Wartung", category: "Website", status: "bereit" },
+];
 ---
 
 <Layout title={title} description={description}>
-  <main class="mx-auto max-w-4xl px-6 py-16 sm:py-24">
-    <!-- Brand -->
-    <div class="mb-16 flex items-center gap-2 font-mono text-sm text-zinc-500">
-      <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
-      <span>blueprint</span>
-    </div>
+  <main class="min-h-screen bg-[#080a09] text-zinc-100">
+    <section class="border-b border-zinc-800/80">
+      <div class="mx-auto grid min-h-[92vh] max-w-7xl gap-10 px-6 py-8 sm:px-8 lg:grid-cols-[0.86fr_1.14fr] lg:items-center lg:py-10">
+        <div>
+          <nav class="mb-16 flex items-center justify-between text-sm text-zinc-400 lg:mb-20">
+            <a href="/" class="flex items-center gap-2 font-mono text-zinc-200" aria-label="KI-Tresor Start">
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_18px_rgba(52,211,153,.75)]"></span>
+              <span>KI-Tresor</span>
+            </a>
+            <a href="#demo" class="rounded-md border border-zinc-700 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-emerald-400 hover:text-emerald-200">
+              Demo ansehen
+            </a>
+          </nav>
 
-    <!-- Hero -->
-    <section class="mb-24">
-      <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05]">
-        Stop letting Claude<br />
-        <span class="text-accent">code blind.</span>
-      </h1>
-      <p class="mt-6 text-lg sm:text-xl text-zinc-400 max-w-2xl leading-relaxed">
-        Plan your project structurally before a single line is written — and let
-        Claude build the right thing on the first try.
-      </p>
+          <p class="mb-5 inline-flex rounded-md border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-xs font-medium text-emerald-200">
+            Local-first. Keine Cloud-Passwortablage.
+          </p>
+          <h1 class="max-w-3xl text-4xl font-semibold leading-[1.04] tracking-normal text-zinc-50 sm:text-6xl">
+            Lass KI-Agenten arbeiten, ohne Zugangsdaten in Chats zu kopieren.
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
+            KI-Tresor ist der lokale Freigabe-Tresor fuer Freelancer. Secrets bleiben auf deinem Geraet, KI-Tools bekommen nur kontrollierte Nutzung fuer konkrete Aufgaben.
+          </p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#demo" class="inline-flex items-center justify-center rounded-md bg-emerald-400 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300">
+              Demo testen
+            </a>
+            <a href="#early-access" class="inline-flex items-center justify-center rounded-md border border-zinc-700 px-5 py-3 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-900">
+              Early Access sichern
+            </a>
+          </div>
+          <div class="mt-10 grid gap-4 text-sm text-zinc-400 sm:grid-cols-3">
+            <div>
+              <span class="block text-2xl font-semibold text-zinc-100">0</span>
+              echte Secrets in der Web-Demo
+            </div>
+            <div>
+              <span class="block text-2xl font-semibold text-zinc-100">lokal</span>
+              verschluesselte Ablage
+            </div>
+            <div>
+              <span class="block text-2xl font-semibold text-zinc-100">Audit</span>
+              ohne Passwortwerte
+            </div>
+          </div>
+        </div>
 
-      <div class="mt-10">
-        <SignupForm />
-        <p class="mt-3 text-xs text-zinc-500">
-          Early-access beta. No spam. Unsubscribe anytime.
-        </p>
+        <div class="rounded-lg border border-zinc-800 bg-zinc-950 shadow-2xl shadow-emerald-950/20">
+          <div class="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
+            <div class="flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <span class="font-mono text-xs text-zinc-500">local vault / approval broker</span>
+          </div>
+          <div class="grid gap-0 lg:grid-cols-[0.9fr_1.1fr_0.95fr]">
+            <div class="border-b border-zinc-800 p-4 lg:border-b-0 lg:border-r">
+              <p class="mb-3 text-xs uppercase tracking-widest text-zinc-500">Zugaenge</p>
+              <div class="space-y-3">
+                {entries.map((entry) => (
+                  <div class="rounded-md border border-zinc-800 bg-zinc-900/70 p-3">
+                    <div class="flex items-center justify-between gap-3">
+                      <p class="text-sm font-medium text-zinc-100">{entry.name}</p>
+                      <span class="rounded bg-zinc-800 px-2 py-1 text-[11px] text-zinc-400">{entry.category}</span>
+                    </div>
+                    <p class="mt-2 font-mono text-xs text-zinc-500">{entry.id}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="border-b border-zinc-800 p-4 lg:border-b-0 lg:border-r">
+              <p class="mb-3 text-xs uppercase tracking-widest text-zinc-500">Freigabe</p>
+              <div class="rounded-md border border-emerald-400/30 bg-emerald-400/10 p-4">
+                <p class="text-sm text-zinc-300">Codex moechte Zugriff verwenden</p>
+                <h2 class="mt-2 text-xl font-semibold tracking-normal text-zinc-50">Plesk Kunde A</h2>
+                <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                  Zweck: Deployment vorbereiten. Dauer: 10 Minuten. Secret wird nicht angezeigt.
+                </p>
+                <div class="mt-5 flex gap-3">
+                  <span class="rounded-md bg-emerald-400 px-4 py-2 text-sm font-semibold text-zinc-950">Erlauben</span>
+                  <span class="rounded-md border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-300">Ablehnen</span>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="mb-3 text-xs uppercase tracking-widest text-zinc-500">Audit</p>
+              <div class="space-y-3 text-sm">
+                <div class="rounded-md border border-zinc-800 bg-zinc-900/70 p-3">
+                  <p class="text-emerald-300">approved</p>
+                  <p class="mt-1 text-zinc-500">openai-api / Lokaler Test</p>
+                </div>
+                <div class="rounded-md border border-zinc-800 bg-zinc-900/70 p-3">
+                  <p class="text-red-300">denied</p>
+                  <p class="mt-1 text-zinc-500">wordpress-wartung / Unklarer Zweck</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Problem -->
-    <section class="mb-24">
-      <h2 class="text-sm font-mono uppercase tracking-widest text-zinc-500 mb-6">
-        The problem
-      </h2>
-      <div class="grid gap-6 sm:grid-cols-2">
-        <div class="p-6 rounded-xl bg-ink-soft border border-zinc-800">
-          <h3 class="font-semibold text-zinc-100 mb-2">Claude codes on the fly</h3>
-          <p class="text-zinc-400 text-sm leading-relaxed">
-            You give it a vague idea, it improvises interfaces, data models, and
-            architecture. Three modules in, things crash and you start
-            refactoring.
+    <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-zinc-500">Problem</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">KI-Chats sind kein Ort fuer Passwoerter.</h2>
+        </div>
+        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
+          <h3 class="font-semibold text-zinc-100">Kopieren ist riskant</h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+            Passwoerter, Recovery-Codes und API-Keys landen schnell im falschen Verlauf, Screenshot oder Log.
           </p>
         </div>
-        <div class="p-6 rounded-xl bg-ink-soft border border-zinc-800">
-          <h3 class="font-semibold text-zinc-100 mb-2">Complexity is invisible</h3>
-          <p class="text-zinc-400 text-sm leading-relaxed">
-            You can't see upfront how deep the backend reaches, what services
-            you'll need, what's going to take a day vs. a week.
-          </p>
-        </div>
-        <div class="p-6 rounded-xl bg-ink-soft border border-zinc-800">
-          <h3 class="font-semibold text-zinc-100 mb-2">No interface contracts</h3>
-          <p class="text-zinc-400 text-sm leading-relaxed">
-            Modules collide. Functions don't match. Types are invented twice.
-            Hours are lost reconciling things that should have been specified
-            once.
-          </p>
-        </div>
-        <div class="p-6 rounded-xl bg-ink-soft border border-zinc-800">
-          <h3 class="font-semibold text-zinc-100 mb-2">Hidden constraints bite late</h3>
-          <p class="text-zinc-400 text-sm leading-relaxed">
-            Hosting refuses your content. Stripe blocks your category. GDPR
-            demands you build a deletion flow you forgot. You discover this in
-            week four.
+        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
+          <h3 class="font-semibold text-zinc-100">Agenten brauchen Kontext</h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+            KI soll arbeiten koennen, aber nicht frei Klartext-Zugangsdaten sehen oder wieder ausgeben.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- How it works -->
-    <section class="mb-24">
-      <h2 class="text-sm font-mono uppercase tracking-widest text-zinc-500 mb-6">
-        How it works
-      </h2>
-      <ol class="space-y-6">
-        <li class="flex gap-5">
-          <span class="font-mono text-2xl text-accent leading-none w-8 shrink-0">01</span>
-          <div>
-            <h3 class="font-semibold text-zinc-100 mb-1">
-              Run <code class="font-mono text-accent">/blueprint</code> in Claude Code
-            </h3>
-            <p class="text-zinc-400 text-sm leading-relaxed">
-              Start with an idea, a draft, or an existing repo. The skill
-              analyses what you have and asks only the open questions —
-              adaptive, not a checklist.
-            </p>
-          </div>
-        </li>
-        <li class="flex gap-5">
-          <span class="font-mono text-2xl text-accent leading-none w-8 shrink-0">02</span>
-          <div>
-            <h3 class="font-semibold text-zinc-100 mb-1">Get a structured concept</h3>
-            <p class="text-zinc-400 text-sm leading-relaxed">
-              Module-oriented breakdown with interface contracts, data model,
-              dependency graph, complexity ratings (S/M/L/XL), risks, hosting,
-              cost and time estimates — written to <code class="font-mono text-zinc-300">./docs/konzept/</code>.
-            </p>
-          </div>
-        </li>
-        <li class="flex gap-5">
-          <span class="font-mono text-2xl text-accent leading-none w-8 shrink-0">03</span>
-          <div>
-            <h3 class="font-semibold text-zinc-100 mb-1">Lock it, then build</h3>
-            <p class="text-zinc-400 text-sm leading-relaxed">
-              When the concept is sealed, hand it to Claude. Every module has a
-              contract, every task is ordered, nothing is improvised. Claude
-              builds — module by module — without crashing into itself.
-            </p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- What you get -->
-    <section class="mb-24">
-      <h2 class="text-sm font-mono uppercase tracking-widest text-zinc-500 mb-6">
-        What lands in your repo
-      </h2>
-      <div class="font-mono text-sm bg-ink-soft border border-zinc-800 rounded-xl p-6 overflow-x-auto">
-        <pre class="text-zinc-400"><span class="text-zinc-500">./docs/konzept/</span>
-├── vision.md
-├── architektur.md
-├── datenbankstruktur.md
-├── module/
-│   ├── auth.md          <span class="text-zinc-600"># with interface contract</span>
-│   ├── profile.md
-│   └── ...
-├── module-graph.md      <span class="text-zinc-600"># build order + deps</span>
-├── aufgaben.md          <span class="text-zinc-600"># Claude's task list</span>
-├── sicherheit.md        <span class="text-zinc-600"># OWASP, GDPR, secrets</span>
-├── tests-und-qualitaet.md
-├── betrieb.md           <span class="text-zinc-600"># CI/CD, logging, audit</span>
-├── risiken.md
-├── hosting-und-tools.md
-├── kosten-und-zeit.md
-└── konzept.json         <span class="text-zinc-600"># machine-readable</span></pre>
+    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
+      <div class="mx-auto grid max-w-7xl gap-10 px-6 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Ablauf</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Freigabe statt Klartext.</h2>
+          <p class="mt-4 text-zinc-400">
+            KI-Tresor macht aus Zugangsdaten kontrollierte lokale Nutzung: speichern, anfragen, erlauben, ausfuehren, auditieren.
+          </p>
+        </div>
+        <ol class="grid gap-4 sm:grid-cols-2">
+          {[
+            ["01", "Lokal speichern", "Zugaenge liegen verschluesselt auf deinem Geraet."],
+            ["02", "Zugriff anfragen", "Ein KI-Tool nennt Zugang, Zweck und Aktion."],
+            ["03", "Du entscheidest", "Freigabe oder Ablehnung passiert lokal und sichtbar."],
+            ["04", "Audit bleibt sauber", "Protokolliert werden Metadaten, keine geheimen Werte."],
+          ].map(([number, heading, text]) => (
+            <li class="rounded-lg border border-zinc-800 bg-[#080a09] p-5">
+              <span class="font-mono text-sm text-emerald-300">{number}</span>
+              <h3 class="mt-4 font-semibold text-zinc-100">{heading}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
-    <!-- Final CTA -->
-    <section class="mb-12 p-8 sm:p-12 rounded-2xl bg-gradient-to-br from-ink-soft to-ink border border-zinc-800">
-      <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-3">
-        Be first when the beta opens.
-      </h2>
-      <p class="text-zinc-400 mb-6 max-w-xl">
-        We're building blueprint as a Claude Code skill. Drop your email and
-        you'll be among the first invited.
-      </p>
-      <SignupForm />
+    <section id="demo" class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+      <div class="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Klickbare Demo</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Simuliere eine KI-Freigabe.</h2>
+          <p class="mt-4 max-w-2xl text-zinc-400">
+            Diese Demo nutzt nur Beispieldaten. Sie nimmt keine echten Passwoerter oder API-Keys entgegen.
+          </p>
+        </div>
+        <div class="rounded-md border border-amber-300/30 bg-amber-300/10 px-4 py-3 text-sm text-amber-100">
+          Web-Demo ohne echte Secret-Speicherung
+        </div>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr_0.95fr]">
+        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
+          <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Beispiel-Zugaenge</p>
+          <div class="space-y-3" id="demo-entries">
+            {entries.map((entry, index) => (
+              <button
+                type="button"
+                class={`demo-entry w-full rounded-md border p-4 text-left transition ${index === 1 ? "border-emerald-400/50 bg-emerald-400/10" : "border-zinc-800 bg-zinc-900/60 hover:border-zinc-700"}`}
+                data-entry={entry.id}
+                data-name={entry.name}
+                data-category={entry.category}
+              >
+                <span class="flex items-center justify-between gap-3">
+                  <span class="font-medium text-zinc-100">{entry.name}</span>
+                  <span class="rounded bg-zinc-800 px-2 py-1 text-[11px] text-zinc-400">{entry.category}</span>
+                </span>
+                <span class="mt-2 block font-mono text-xs text-zinc-500">{entry.id}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
+          <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Anfrage</p>
+          <div class="rounded-md border border-emerald-400/30 bg-emerald-400/10 p-5">
+            <p class="text-sm text-zinc-400">Codex moechte einen lokalen Zugang verwenden</p>
+            <h3 id="demo-title" class="mt-3 text-2xl font-semibold tracking-normal text-zinc-50">Plesk Kunde A</h3>
+            <p id="demo-purpose" class="mt-3 text-sm leading-relaxed text-zinc-300">
+              Zweck: Deployment vorbereiten. Secret wird nur an den freigegebenen lokalen Prozess uebergeben.
+            </p>
+            <div class="mt-5 rounded-md bg-zinc-950/70 p-3 font-mono text-xs text-zinc-400">
+              Ergebnis: <span id="demo-result" class="text-zinc-300">wartet auf Entscheidung</span>
+            </div>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              <button id="demo-approve" type="button" class="rounded-md bg-emerald-400 px-4 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300">
+                Erlauben
+              </button>
+              <button id="demo-deny" type="button" class="rounded-md border border-zinc-700 px-4 py-3 text-sm font-semibold text-zinc-200 transition hover:border-red-300 hover:text-red-200">
+                Ablehnen
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
+          <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Audit-Timeline</p>
+          <div id="demo-audit" class="space-y-3 text-sm">
+            <div class="rounded-md border border-zinc-800 bg-zinc-900/70 p-3">
+              <p class="text-zinc-300">Noch keine Demo-Entscheidung</p>
+              <p class="mt-1 text-zinc-500">Klicke auf Erlauben oder Ablehnen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="pt-8 border-t border-zinc-900 text-sm text-zinc-500 flex flex-wrap gap-4 items-center justify-between">
-      <span>© 2026 blueprint</span>
+    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
+      <div class="mx-auto grid max-w-7xl gap-6 px-6 py-20 sm:px-8 lg:grid-cols-3">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Sicherheit</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Die Website ist kein Tresor.</h2>
+          <p class="mt-4 text-zinc-400">Der echte KI-Tresor laeuft lokal. Diese Seite zeigt nur das Prinzip.</p>
+        </div>
+        {[
+          ["Keine echte Secret-Eingabe", "Die Demo hat keine Felder fuer echte Passwoerter, API-Keys oder Recovery-Codes."],
+          ["Local-first Produkt", "Der Tresor speichert verschluesselt auf deinem Geraet, nicht in einer Cloud-Datenbank."],
+          ["Audit ohne Geheimwerte", "Protokolliert werden Zugriff, Zweck und Entscheidung, aber kein Secret."],
+        ].map(([heading, text]) => (
+          <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
+            <h3 class="font-semibold text-zinc-100">{heading}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-zinc-400">{text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+      <div class="mb-8">
+        <p class="text-sm uppercase tracking-widest text-emerald-300">Pakete</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Vom Prototyp zum Produkt.</h2>
+      </div>
+      <div class="grid gap-5 lg:grid-cols-3">
+        {[
+          ["Free", "Lokaler Start", "Bis 5 Eintraege, CLI, lokale Verschluesselung.", "Early Access"],
+          ["Pro", "Freelancer", "Unbegrenzte Eintraege, Audit, Backup, Desktop-App geplant.", "Geplant"],
+          ["Agency", "Spaeter", "Kundenprofile, Teamfreigaben und gemeinsame Richtlinien.", "Roadmap"],
+        ].map(([name, audience, text, badge]) => (
+          <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-xl font-semibold text-zinc-50">{name}</h3>
+              <span class="rounded bg-zinc-800 px-2 py-1 text-xs text-zinc-400">{badge}</span>
+            </div>
+            <p class="mt-2 text-sm text-emerald-300">{audience}</p>
+            <p class="mt-5 text-sm leading-relaxed text-zinc-400">{text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="early-access" class="mx-auto max-w-7xl px-6 pb-20 sm:px-8">
+      <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6 sm:p-8 lg:p-10">
+        <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div>
+            <p class="text-sm uppercase tracking-widest text-emerald-300">Early Access</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Willst du KI-Tresor als lokales Tool testen?</h2>
+            <p class="mt-4 text-zinc-400">
+              Trag dich ein. Bitte keine Zugangsdaten, API-Keys oder Recovery-Codes in dieses Formular schreiben.
+            </p>
+          </div>
+          <div>
+            <SignupForm />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mx-auto flex max-w-7xl flex-col gap-4 border-t border-zinc-900 px-6 py-8 text-sm text-zinc-500 sm:px-8 md:flex-row md:items-center md:justify-between">
+      <span>© 2026 KI-Tresor</span>
       <div class="flex flex-wrap gap-x-5 gap-y-2">
-        <a href="/impressum" class="hover:text-zinc-300 transition">Impressum</a>
-        <a href="/datenschutz" class="hover:text-zinc-300 transition">Datenschutz</a>
-        <a
-          href="https://github.com/motodigitalguru-beep/blueprint"
-          class="hover:text-zinc-300 transition"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          GitHub →
-        </a>
+        <a href="/impressum" class="transition hover:text-zinc-300">Impressum</a>
+        <a href="/datenschutz" class="transition hover:text-zinc-300">Datenschutz</a>
       </div>
     </footer>
   </main>
+
+  <script>
+    const entries = Array.from(document.querySelectorAll(".demo-entry"));
+    const title = document.getElementById("demo-title");
+    const result = document.getElementById("demo-result");
+    const audit = document.getElementById("demo-audit");
+    const approve = document.getElementById("demo-approve");
+    const deny = document.getElementById("demo-deny");
+
+    let selected = {
+      id: "plesk-kunde-a",
+      name: "Plesk Kunde A",
+      category: "Hosting",
+    };
+
+    function setSelected(button) {
+      selected = {
+        id: button.dataset.entry || "unknown",
+        name: button.dataset.name || "Unbekannter Zugang",
+        category: button.dataset.category || "Zugang",
+      };
+      entries.forEach((entry) => {
+        entry.classList.remove("border-emerald-400/50", "bg-emerald-400/10");
+        entry.classList.add("border-zinc-800", "bg-zinc-900/60");
+      });
+      button.classList.add("border-emerald-400/50", "bg-emerald-400/10");
+      title.textContent = selected.name;
+      result.textContent = "wartet auf Entscheidung";
+      result.className = "text-zinc-300";
+    }
+
+    function addAudit(status) {
+      const allowed = status === "approved";
+      result.textContent = allowed ? "secret-present" : "blocked";
+      result.className = allowed ? "text-emerald-300" : "text-red-300";
+
+      const row = document.createElement("div");
+      row.className = "rounded-md border border-zinc-800 bg-zinc-900/70 p-3";
+      row.innerHTML = `
+        <p class="${allowed ? "text-emerald-300" : "text-red-300"}">${allowed ? "approved" : "denied"}</p>
+        <p class="mt-1 text-zinc-300">${selected.id} / Demo-Freigabe</p>
+        <p class="mt-1 text-xs text-zinc-500">tool=codex · secret value hidden</p>
+      `;
+      if (audit) {
+        const first = audit.querySelector("div");
+        if (first?.textContent?.includes("Noch keine Demo")) {
+          audit.innerHTML = "";
+        }
+        audit.prepend(row);
+      }
+    }
+
+    entries.forEach((entry) => {
+      entry.addEventListener("click", () => setSelected(entry));
+    });
+    approve?.addEventListener("click", () => addAudit("approved"));
+    deny?.addEventListener("click", () => addAudit("denied"));
+  </script>
 </Layout>
