@@ -1,6 +1,6 @@
-# KI-Tresor Landing
+# AI Tresor Landing
 
-Astro landing page for KI-Tresor: a local-first approval vault for AI-assisted work. The page includes a safe clickable demo and an early-access signup form.
+Astro landing page for AI Tresor: a local-first approval vault for AI-assisted work. The page includes a safe clickable demo and an early-access signup form.
 
 The web demo is intentionally not a password vault. It does not accept, store, or transmit real passwords, API keys, recovery codes, or other secrets.
 
@@ -58,7 +58,7 @@ Node runtime: 20.x
 
 ## Data Boundary
 
-The website is only a marketing page, safe simulation, and early-access signup. The local KI-Tresor CLI/Desktop product is where encrypted secret storage happens. The website must not ask visitors to upload or submit real secrets.
+The website is only a marketing page, safe simulation, and early-access signup. The local AI Tresor CLI/Desktop product is where encrypted secret storage happens. The website must not ask visitors to upload or submit real secrets.
 
 ## Stack
 

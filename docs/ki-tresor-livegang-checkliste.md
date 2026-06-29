@@ -1,4 +1,4 @@
-# KI-Tresor Livegang-Checkliste
+# AI Tresor Livegang-Checkliste
 
 Ziel: Die lokale Landingpage bekommt eine oeffentliche Webadresse, das Founders-Formular sammelt echte Interessenten, und die Seite bleibt sicher abgegrenzt: keine Cloud-Passwortablage, keine Eingabe von Zugangsdaten, keine Zahlungsabwicklung ohne separaten Checkout.
 
@@ -6,9 +6,10 @@ Ziel: Die lokale Landingpage bekommt eine oeffentliche Webadresse, das Founders-
 
 Empfehlung fuer den Start:
 
-- `ki-tresor.de`, falls verfuegbar
-- alternativ `ki-tresor.io`
-- alternativ als Unterseite: `flow-code-labs.io/ki-tresor`
+- `ai-tresor.com` als Hauptdomain fuer den internationalen Markt
+- `ai-tresor.io` als technische Zusatzdomain oder Weiterleitung
+- `ki-tresor.io` als DACH-Weiterleitung oder deutschsprachige Einstiegsadresse
+- nur als Uebergang: `flow-code-labs.io/ai-tresor`
 
 Fuer den ersten Test reicht eine Vercel-Adresse. Fuer Verkauf und Vertrauen sollte danach eine echte Domain verbunden werden.
 
@@ -93,4 +94,3 @@ Danach im Browser pruefen:
 - Impressum erreichbar
 - Datenschutz erreichbar
 - keine echten Zugangsdaten werden abgefragt
-

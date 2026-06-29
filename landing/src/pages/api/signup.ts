@@ -81,7 +81,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   // 2. Send confirmation + owner-notification in parallel.
   // Failures here are logged but don't fail the signup — the contact is already in the list.
-  const fromAddress = `KI-Tresor <${fromEmail}>`;
+  const fromAddress = `AI Tresor <${fromEmail}>`;
   const safeEmail = escapeHtml(email);
   const ts = new Date().toISOString();
 
@@ -89,16 +89,16 @@ export const POST: APIRoute = async ({ request }) => {
     resend.emails.send({
       from: fromAddress,
       to: email,
-      subject: `Dein KI-Tresor ${intentLabel} ist vorgemerkt`,
+      subject: `Dein AI Tresor ${intentLabel} ist vorgemerkt`,
       html: `<p>Hey,</p>
-<p>du bist fuer den KI-Tresor ${intentLabel} vorgemerkt. Wir melden uns, sobald der lokale KI-Tresor getestet werden kann — kein Spam, keine fremden Listen.</p>
+<p>du bist fuer den AI Tresor ${intentLabel} vorgemerkt. Wir melden uns, sobald der lokale AI Tresor getestet werden kann — kein Spam, keine fremden Listen.</p>
 <p>Hinweis: Das ist noch keine Zahlung und kein Kaufvertrag. Der geplante Founders-Preis liegt bei 19 Euro.</p>
 <p>Wichtig: Bitte sende uns keine Zugangsdaten, Passwoerter, API-Keys oder Recovery-Codes per E-Mail oder Formular.</p>
 <p>Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adresse (${safeEmail}) wird fuer nichts anderes genutzt.</p>
-<p>— KI-Tresor</p>`,
+<p>— AI Tresor</p>`,
       text: `Hey,
 
-du bist fuer den KI-Tresor ${intentLabel} vorgemerkt. Wir melden uns, sobald der lokale KI-Tresor getestet werden kann — kein Spam, keine fremden Listen.
+du bist fuer den AI Tresor ${intentLabel} vorgemerkt. Wir melden uns, sobald der lokale AI Tresor getestet werden kann — kein Spam, keine fremden Listen.
 
 Hinweis: Das ist noch keine Zahlung und kein Kaufvertrag. Der geplante Founders-Preis liegt bei 19 Euro.
 
@@ -106,14 +106,14 @@ Wichtig: Bitte sende uns keine Zugangsdaten, Passwoerter, API-Keys oder Recovery
 
 Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adresse (${email}) wird fuer nichts anderes genutzt.
 
-— KI-Tresor`,
+— AI Tresor`,
     }),
     resend.emails.send({
       from: fromAddress,
       to: notifyEmail,
-      subject: `New KI-Tresor ${intentLabel}: ${email}`,
-      html: `<p>New KI-Tresor ${intentLabel}: <strong>${safeEmail}</strong></p><p>${ts}</p>`,
-      text: `New KI-Tresor ${intentLabel}: ${email}\n${ts}`,
+      subject: `New AI Tresor ${intentLabel}: ${email}`,
+      html: `<p>New AI Tresor ${intentLabel}: <strong>${safeEmail}</strong></p><p>${ts}</p>`,
+      text: `New AI Tresor ${intentLabel}: ${email}\n${ts}`,
     }),
   ]);
 
