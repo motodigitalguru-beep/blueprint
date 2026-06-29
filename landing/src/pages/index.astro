@@ -254,6 +254,49 @@ const entries = [
       </div>
     </section>
 
+    <section id="cli" class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">CLI-Prototyp</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Jetzt schon lokal ausprobieren.</h2>
+          <p class="mt-4 text-zinc-400">
+            Die Demo zeigt das Prinzip. Der CLI-Prototyp ist der erste echte lokale Tresor: verschluesselt, mit Freigabe, Audit und kontrollierter Uebergabe an lokale Prozesse.
+          </p>
+          <div class="mt-6 rounded-md border border-amber-300/30 bg-amber-300/10 p-4 text-sm leading-relaxed text-amber-100">
+            Der CLI-Prototyp ist fuer technische Early-Access-Tests gedacht. Echte Verkaufspakete und Desktop-App folgen danach.
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-zinc-800 bg-zinc-950">
+          <div class="border-b border-zinc-800 px-5 py-4">
+            <p class="font-mono text-xs uppercase tracking-widest text-zinc-500">Quickstart</p>
+          </div>
+          <div class="space-y-5 p-5">
+            <div class="font-mono text-sm text-zinc-300">
+              <pre class="overflow-x-auto rounded-md bg-[#080a09] p-4 leading-relaxed"><code>./scripts/build-ki-tresor.sh
+./dist/ki-tresor/ki-tresor init
+./dist/ki-tresor/ki-tresor add
+./dist/ki-tresor/ki-tresor request openai-api --purpose "Lokaler Test"</code></pre>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-3">
+              <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
+                <p class="text-sm font-semibold text-zinc-100">1. Bauen</p>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Erstellt eine lokale Binary im `dist`-Ordner.</p>
+              </div>
+              <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
+                <p class="text-sm font-semibold text-zinc-100">2. Fuellen</p>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Speichert API-Keys oder Projektzugange lokal verschluesselt.</p>
+              </div>
+              <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
+                <p class="text-sm font-semibold text-zinc-100">3. Freigeben</p>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Erlaubt Nutzung pro Zweck und schreibt Audit-Metadaten.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
       <div class="mb-8">
         <p class="text-sm uppercase tracking-widest text-emerald-300">Pakete</p>

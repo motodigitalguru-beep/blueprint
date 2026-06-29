@@ -33,6 +33,14 @@ Only run trusted commands. A command can still print the secret if it is designe
 
 ## Build
 
+From the repository root:
+
+```bash
+./scripts/build-ki-tresor.sh
+```
+
+Or from this directory:
+
 ```bash
 go build -o ki-tresor ./cmd/ki-tresor
 ```
