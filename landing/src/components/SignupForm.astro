@@ -115,7 +115,7 @@ const isAudit = intent === "flow-code-audit";
       } catch (err) {
         const msg = err instanceof Error ? err.message : "Something went wrong";
         message.className = "mt-3 text-sm min-h-[1.25rem] text-red-400";
-        message.textContent = msg;
+        message.textContent = `${msg} Bitte schreib alternativ direkt an kontakt@flow-code-labs.io.`;
       } finally {
         button.disabled = false;
       }
