@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && rm -rf dist && cp -R .vercel/output/static dist",
     "preview": "astro preview",
     "astro": "astro"
   },
