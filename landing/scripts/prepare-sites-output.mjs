@@ -18,7 +18,19 @@ writeFileSync(
   `export default {
   async fetch(request, env) {
     if (env && env.ASSETS && typeof env.ASSETS.fetch === "function") {
-      return env.ASSETS.fetch(request);
+      const first = await env.ASSETS.fetch(request);
+      if (first.status !== 404) return first;
+
+      const url = new URL(request.url);
+      if (!url.pathname.includes(".")) {
+        const htmlUrl = new URL(request.url);
+        htmlUrl.pathname = url.pathname.endsWith("/")
+          ? url.pathname + "index.html"
+          : url.pathname + "/index.html";
+        return env.ASSETS.fetch(new Request(htmlUrl, request));
+      }
+
+      return first;
     }
     return new Response("Flow Code Labs deployment asset binding missing.", {
       status: 500,
