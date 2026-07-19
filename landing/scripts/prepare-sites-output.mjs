@@ -5,10 +5,12 @@ import { fileURLToPath } from "node:url";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const staticDir = join(root, ".vercel", "output", "static");
 const distDir = join(root, "dist");
+const clientDir = join(distDir, "client");
 const serverDir = join(distDir, "server");
 
 rmSync(distDir, { recursive: true, force: true });
-cpSync(staticDir, distDir, { recursive: true });
+mkdirSync(clientDir, { recursive: true });
+cpSync(staticDir, clientDir, { recursive: true });
 mkdirSync(serverDir, { recursive: true });
 mkdirSync(join(distDir, ".openai"), { recursive: true });
 cpSync(join(root, ".openai", "hosting.json"), join(distDir, ".openai", "hosting.json"));
