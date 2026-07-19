@@ -2,61 +2,143 @@
 import Layout from "../layouts/Layout.astro";
 import SignupForm from "../components/SignupForm.astro";
 
-const title = "AI Tresor — der lokale Freigabe-Tresor fuer KI-Agenten";
+const title = "Flow Code Labs — KI-Audits und Automationssysteme für KMU";
 const description =
-  "Speichere Zugangsdaten lokal und gib KI-Agenten nur kontrollierten Zugriff, ohne Passwoerter in Chats zu kopieren.";
+  "Flow Code Labs baut technische KI-Audits, AAIOS-Workflows und Automationssysteme für KMU und Mittelstand.";
 
-const entries = [
-  { id: "openai-api", name: "OpenAI API Key", category: "API", status: "bereit" },
-  { id: "plesk-kunde-a", name: "Plesk Kunde A", category: "Hosting", status: "gesperrt" },
-  { id: "wordpress-wartung", name: "WordPress Wartung", category: "Website", status: "bereit" },
+const auditAreas = [
+  "Website, SEO und Conversion",
+  "CRM, Leads und Kontaktwege",
+  "Datenflüsse und Schnittstellen",
+  "Backoffice und wiederkehrende Aufgaben",
+  "Marketing, Content und Kampagnen",
+  "KI-Einsatz, Risiken und Freigaben",
 ];
+
+const products = [
+  {
+    name: "AAIOS",
+    eyebrow: "Operating System",
+    text: "Der interne Workspace für Analyse, Planung, Umsetzung und laufende Steuerung von KI-Workflows.",
+    href: "/aaios",
+    cta: "AAIOS ansehen",
+  },
+  {
+    name: "AI Tresor",
+    eyebrow: "Security Product",
+    text: "Lokale Freigabe-Logik für Zugangsdaten, damit KI-Agenten arbeiten können, ohne Secrets im Chat zu sehen.",
+    href: "https://ai-tresor.de",
+    cta: "ai-tresor.de öffnen",
+  },
+  {
+    name: "Agentic Build Stack",
+    eyebrow: "Development",
+    text: "Spezialisierte Code-Agenten für Backend, Frontend und Operator-Aufgaben im kontrollierten Entwicklungsprozess.",
+  },
+];
+
+const offers = [
+  ["01", "Technischer KI-Audit", "Wir prüfen Prozesse, Daten, Tools, Website, CRM, Tracking und Automationspotenzial."],
+  ["02", "Pilotprozess bauen", "Ein konkreter Ablauf wird mit AAIOS geplant, umgesetzt, getestet und messbar gemacht."],
+  ["03", "Automationssystem betreuen", "Laufende Optimierung, neue Workflows, Monitoring, Content und technische Weiterentwicklung."],
+];
+
+const outcomes = [
+  "Priorisierte Automationskarte mit Aufwand, Nutzen und Risiko",
+  "Technischer Blick auf Website, Tracking, CRM und Datenquellen",
+  "Konkreter Vorschlag für den ersten produktiven Pilotprozess",
+  "Entscheidungsvorlage: was bauen, was lassen, was später kommt",
+];
+
+const faqs = [
+  [
+    "Ist Flow Code Labs eine klassische Agentur?",
+    "Nein. Websites, Content und Kampagnen können Teil der Arbeit sein. Der Kern ist technische Analyse, Systemarchitektur und produktive KI-Automation.",
+  ],
+  [
+    "Für wen ist der Audit gedacht?",
+    "Für KMU und mittelständische Betriebe, die viele wiederkehrende digitale Abläufe haben: Leads, Angebote, Backoffice, Marketing, Datenpflege oder interne Koordination.",
+  ],
+  [
+    "Muss schon eine KI-Infrastruktur vorhanden sein?",
+    "Nein. Der Audit klärt zuerst, welche Daten, Tools und Prozesse bereits existieren und wo KI sinnvoll eingesetzt werden kann.",
+  ],
+  [
+    "Welche Rolle spielt AI Tresor?",
+    "AI Tresor ist ein Produkt von Flow Code Labs mit eigener Website unter ai-tresor.de. Es schützt Zugangsdaten lokal und passt zu Agenten-Workflows, bei denen KI-Systeme kontrolliert arbeiten sollen.",
+  ],
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Flow Code Labs",
+  url: "https://flow-code-labs.io/",
+  email: "kontakt@flow-code-labs.io",
+  areaServed: "DE",
+  description,
+  serviceType: [
+    "Technischer KI-Audit",
+    "KI-Automation",
+    "AAIOS Workflows",
+    "Automationssysteme für KMU",
+  ],
+};
 ---
 
 <Layout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <main class="min-h-screen bg-[#080a09] text-zinc-100">
     <section class="border-b border-zinc-800/80">
-      <div class="mx-auto grid min-h-[92vh] max-w-7xl gap-10 px-6 py-8 sm:px-8 lg:grid-cols-[0.86fr_1.14fr] lg:items-center lg:py-10">
+      <div class="mx-auto grid min-h-[92vh] max-w-7xl gap-10 px-6 py-8 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:py-10">
         <div>
           <nav class="mb-16 flex items-center justify-between text-sm text-zinc-400 lg:mb-20">
-            <a href="/" class="flex items-center gap-2 font-mono text-zinc-200" aria-label="AI Tresor Start">
-              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_18px_rgba(52,211,153,.75)]"></span>
-              <span>AI Tresor</span>
+            <a href="/" class="flex items-center gap-3 font-mono text-zinc-200" aria-label="Flow Code Labs Start">
+              <span class="grid h-8 w-8 place-items-center rounded-md border border-emerald-400/40 bg-emerald-400/10 text-xs font-semibold text-emerald-200">FCL</span>
+              <span>Flow Code Labs</span>
             </a>
-            <a href="#demo" class="rounded-md border border-zinc-700 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-emerald-400 hover:text-emerald-200">
-              Demo ansehen
-            </a>
+            <div class="flex items-center gap-3">
+              <a href="/ki-audit" class="hidden text-xs font-medium text-zinc-400 transition hover:text-emerald-200 sm:inline">
+                KI-Audit
+              </a>
+              <a href="/aaios" class="hidden text-xs font-medium text-zinc-400 transition hover:text-emerald-200 sm:inline">
+                AAIOS
+              </a>
+              <a href="#kontakt" class="rounded-md border border-zinc-700 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-emerald-400 hover:text-emerald-200">
+                Audit anfragen
+              </a>
+            </div>
           </nav>
 
           <p class="mb-5 inline-flex rounded-md border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-xs font-medium text-emerald-200">
-            Local-first. Keine Cloud-Passwortablage.
+            KI-Audits · AAIOS · Automationssysteme
           </p>
-          <h1 class="max-w-3xl text-4xl font-semibold leading-[1.04] tracking-normal text-zinc-50 sm:text-6xl">
-            Lass KI-Agenten arbeiten, ohne Zugangsdaten in Chats zu kopieren.
+          <h1 class="max-w-4xl text-4xl font-semibold leading-[1.04] tracking-normal text-zinc-50 sm:text-6xl">
+            Technische KI-Automation für KMU und Mittelstand.
           </h1>
           <p class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
-            AI Tresor ist der lokale Freigabe-Tresor fuer Freelancer und Creator. Secrets bleiben auf deinem Geraet, KI-Tools bekommen nur kontrollierte Nutzung fuer konkrete Aufgaben.
+            Flow Code Labs analysiert Prozesse, Datenflüsse und digitale Engpässe und baut daraus produktive KI-Workflows mit AAIOS.
           </p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="#demo" class="inline-flex items-center justify-center rounded-md bg-emerald-400 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300">
-              Demo testen
+            <a href="/ki-audit" class="inline-flex items-center justify-center rounded-md bg-emerald-400 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300">
+              Audit starten
             </a>
-            <a href="#early-access" class="inline-flex items-center justify-center rounded-md border border-zinc-700 px-5 py-3 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-900">
-              Early Access sichern
+            <a href="/aaios" class="inline-flex items-center justify-center rounded-md border border-zinc-700 px-5 py-3 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-900">
+              System ansehen
             </a>
           </div>
           <div class="mt-10 grid gap-4 text-sm text-zinc-400 sm:grid-cols-3">
             <div>
-              <span class="block text-2xl font-semibold text-zinc-100">0</span>
-              echte Secrets in der Web-Demo
+              <span class="block text-2xl font-semibold text-zinc-100">2</span>
+              Pilotkunden in Betreuung
             </div>
             <div>
-              <span class="block text-2xl font-semibold text-zinc-100">lokal</span>
-              verschluesselte Ablage
+              <span class="block text-2xl font-semibold text-zinc-100">AAIOS</span>
+              als technische Systembasis
             </div>
             <div>
-              <span class="block text-2xl font-semibold text-zinc-100">Audit</span>
-              ohne Passwortwerte
+              <span class="block text-2xl font-semibold text-zinc-100">Agenten</span>
+              für Backend und Frontend
             </div>
           </div>
         </div>
@@ -68,378 +150,218 @@ const entries = [
               <span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
             </div>
-            <span class="font-mono text-xs text-zinc-500">local vault / approval broker</span>
+            <span class="font-mono text-xs text-zinc-500">aaios / automation workspace</span>
           </div>
-          <div class="grid gap-0 lg:grid-cols-[0.9fr_1.1fr_0.95fr]">
-            <div class="border-b border-zinc-800 p-4 lg:border-b-0 lg:border-r">
-              <p class="mb-3 text-xs uppercase tracking-widest text-zinc-500">Zugaenge</p>
+          <div class="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
+            <div class="border-b border-zinc-800 p-5 lg:border-b-0 lg:border-r">
+              <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Audit Eingang</p>
               <div class="space-y-3">
-                {entries.map((entry) => (
+                {auditAreas.slice(0, 4).map((area) => (
                   <div class="rounded-md border border-zinc-800 bg-zinc-900/70 p-3">
-                    <div class="flex items-center justify-between gap-3">
-                      <p class="text-sm font-medium text-zinc-100">{entry.name}</p>
-                      <span class="rounded bg-zinc-800 px-2 py-1 text-[11px] text-zinc-400">{entry.category}</span>
-                    </div>
-                    <p class="mt-2 font-mono text-xs text-zinc-500">{entry.id}</p>
+                    <p class="text-sm font-medium text-zinc-100">{area}</p>
+                    <p class="mt-2 font-mono text-xs text-zinc-500">status: prüfen</p>
                   </div>
                 ))}
               </div>
             </div>
-            <div class="border-b border-zinc-800 p-4 lg:border-b-0 lg:border-r">
-              <p class="mb-3 text-xs uppercase tracking-widest text-zinc-500">Freigabe</p>
-              <div class="rounded-md border border-emerald-400/30 bg-emerald-400/10 p-4">
-                <p class="text-sm text-zinc-300">Codex moechte Zugriff verwenden</p>
-                <h2 class="mt-2 text-xl font-semibold tracking-normal text-zinc-50">Plesk Kunde A</h2>
-                <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-                  Zweck: Deployment vorbereiten. Dauer: 10 Minuten. Secret wird nicht angezeigt.
-                </p>
-                <div class="mt-5 flex gap-3">
-                  <span class="rounded-md bg-emerald-400 px-4 py-2 text-sm font-semibold text-zinc-950">Erlauben</span>
-                  <span class="rounded-md border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-300">Ablehnen</span>
-                </div>
-              </div>
-            </div>
-            <div class="p-4">
-              <p class="mb-3 text-xs uppercase tracking-widest text-zinc-500">Audit</p>
-              <div class="space-y-3 text-sm">
-                <div class="rounded-md border border-zinc-800 bg-zinc-900/70 p-3">
-                  <p class="text-emerald-300">approved</p>
-                  <p class="mt-1 text-zinc-500">openai-api / Lokaler Test</p>
-                </div>
-                <div class="rounded-md border border-zinc-800 bg-zinc-900/70 p-3">
-                  <p class="text-red-300">denied</p>
-                  <p class="mt-1 text-zinc-500">wordpress-wartung / Unklarer Zweck</p>
-                </div>
-              </div>
+            <div class="p-5">
+              <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">AAIOS Ablauf</p>
+              <ol class="space-y-4">
+                {[
+                  ["Analyse", "Prozess, Daten und Tool-Landschaft sichtbar machen."],
+                  ["Priorisierung", "Die Automationen bauen, die schnell Wirkung zeigen."],
+                  ["Agentic Build", "Backend und Frontend/Operator-Aufgaben kontrolliert entwickeln."],
+                  ["Betrieb", "Messen, verbessern, dokumentieren und erweitern."],
+                ].map(([heading, text], index) => (
+                  <li class="flex gap-4 rounded-md border border-zinc-800 bg-[#080a09] p-4">
+                    <span class="font-mono text-sm text-emerald-300">{String(index + 1).padStart(2, "0")}</span>
+                    <span>
+                      <span class="block font-semibold text-zinc-100">{heading}</span>
+                      <span class="mt-1 block text-sm leading-relaxed text-zinc-400">{text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
-      <div class="grid gap-6 md:grid-cols-3">
+    <section id="audit" class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
         <div>
-          <p class="text-sm uppercase tracking-widest text-zinc-500">Problem</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">KI-Chats sind kein Ort fuer Passwoerter.</h2>
-        </div>
-        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
-          <h3 class="font-semibold text-zinc-100">Kopieren ist riskant</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            Passwoerter, Recovery-Codes und API-Keys landen schnell im falschen Verlauf, Screenshot oder Log.
-          </p>
-        </div>
-        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
-          <h3 class="font-semibold text-zinc-100">Agenten brauchen Kontext</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            KI soll arbeiten koennen, aber nicht frei Klartext-Zugangsdaten sehen oder wieder ausgeben.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
-      <div class="mx-auto grid max-w-7xl gap-10 px-6 py-20 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-        <div>
-          <p class="text-sm uppercase tracking-widest text-emerald-300">Ablauf</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Freigabe statt Klartext.</h2>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Technischer Audit</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Erst verstehen. Dann automatisieren.</h2>
           <p class="mt-4 text-zinc-400">
-            AI Tresor macht aus Zugangsdaten kontrollierte lokale Nutzung: speichern, anfragen, erlauben, ausfuehren, auditieren.
+            Ein KI-Projekt scheitert selten an der Idee. Es scheitert an unklaren Prozessen, Dateninseln, fehlenden Schnittstellen und falschen Erwartungen. Der Audit schafft die technische Grundlage.
           </p>
         </div>
-        <ol class="grid gap-4 sm:grid-cols-2">
-          {[
-            ["01", "Lokal speichern", "Zugaenge liegen verschluesselt auf deinem Geraet."],
-            ["02", "Zugriff anfragen", "Ein KI-Tool nennt Zugang, Zweck und Aktion."],
-            ["03", "Du entscheidest", "Freigabe oder Ablehnung passiert lokal und sichtbar."],
-            ["04", "Audit bleibt sauber", "Protokolliert werden Metadaten, keine geheimen Werte."],
-          ].map(([number, heading, text]) => (
-            <li class="rounded-lg border border-zinc-800 bg-[#080a09] p-5">
-              <span class="font-mono text-sm text-emerald-300">{number}</span>
-              <h3 class="mt-4 font-semibold text-zinc-100">{heading}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p>
-            </li>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {auditAreas.map((area) => (
+            <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
+              <h3 class="font-semibold text-zinc-100">{area}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                Bewertung, Engpass, Risiko und nächster sinnvoller Automationsschritt.
+              </p>
+            </div>
           ))}
-        </ol>
-      </div>
-    </section>
-
-    <section id="demo" class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
-      <div class="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-        <div>
-          <p class="text-sm uppercase tracking-widest text-emerald-300">Klickbare Demo</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Simuliere eine KI-Freigabe.</h2>
-          <p class="mt-4 max-w-2xl text-zinc-400">
-            Diese Demo nutzt nur Beispieldaten. Sie nimmt keine echten Passwoerter oder API-Keys entgegen.
-          </p>
-        </div>
-        <div class="rounded-md border border-amber-300/30 bg-amber-300/10 px-4 py-3 text-sm text-amber-100">
-          Web-Demo ohne echte Secret-Speicherung
-        </div>
-      </div>
-
-      <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr_0.95fr]">
-        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
-          <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Beispiel-Zugaenge</p>
-          <div class="space-y-3" id="demo-entries">
-            {entries.map((entry, index) => (
-              <button
-                type="button"
-                class={`demo-entry w-full rounded-md border p-4 text-left transition ${index === 1 ? "border-emerald-400/50 bg-emerald-400/10" : "border-zinc-800 bg-zinc-900/60 hover:border-zinc-700"}`}
-                data-entry={entry.id}
-                data-name={entry.name}
-                data-category={entry.category}
-              >
-                <span class="flex items-center justify-between gap-3">
-                  <span class="font-medium text-zinc-100">{entry.name}</span>
-                  <span class="rounded bg-zinc-800 px-2 py-1 text-[11px] text-zinc-400">{entry.category}</span>
-                </span>
-                <span class="mt-2 block font-mono text-xs text-zinc-500">{entry.id}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
-          <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Anfrage</p>
-          <div class="rounded-md border border-emerald-400/30 bg-emerald-400/10 p-5">
-            <p class="text-sm text-zinc-400">Codex moechte einen lokalen Zugang verwenden</p>
-            <h3 id="demo-title" class="mt-3 text-2xl font-semibold tracking-normal text-zinc-50">Plesk Kunde A</h3>
-            <p id="demo-purpose" class="mt-3 text-sm leading-relaxed text-zinc-300">
-              Zweck: Deployment vorbereiten. Secret wird nur an den freigegebenen lokalen Prozess uebergeben.
-            </p>
-            <div class="mt-5 rounded-md bg-zinc-950/70 p-3 font-mono text-xs text-zinc-400">
-              Ergebnis: <span id="demo-result" class="text-zinc-300">wartet auf Entscheidung</span>
-            </div>
-            <div class="mt-5 grid gap-3 sm:grid-cols-2">
-              <button id="demo-approve" type="button" class="rounded-md bg-emerald-400 px-4 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300">
-                Erlauben
-              </button>
-              <button id="demo-deny" type="button" class="rounded-md border border-zinc-700 px-4 py-3 text-sm font-semibold text-zinc-200 transition hover:border-red-300 hover:text-red-200">
-                Ablehnen
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
-          <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Audit-Timeline</p>
-          <div id="demo-audit" class="space-y-3 text-sm">
-            <div class="rounded-md border border-zinc-800 bg-zinc-900/70 p-3">
-              <p class="text-zinc-300">Noch keine Demo-Entscheidung</p>
-              <p class="mt-1 text-zinc-500">Klicke auf Erlauben oder Ablehnen.</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
-      <div class="mx-auto grid max-w-7xl gap-6 px-6 py-20 sm:px-8 lg:grid-cols-3">
+    <section id="system" class="border-y border-zinc-800/80 bg-zinc-950/60">
+      <div class="mx-auto grid max-w-7xl gap-10 px-6 py-20 sm:px-8 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
-          <p class="text-sm uppercase tracking-widest text-emerald-300">Sicherheit</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Die Website ist kein Tresor.</h2>
-          <p class="mt-4 text-zinc-400">Der echte AI Tresor laeuft lokal. Diese Seite zeigt nur das Prinzip.</p>
-        </div>
-        {[
-          ["Keine echte Secret-Eingabe", "Die Demo hat keine Felder fuer echte Passwoerter, API-Keys oder Recovery-Codes."],
-          ["Local-first Produkt", "Der Tresor speichert verschluesselt auf deinem Geraet, nicht in einer Cloud-Datenbank."],
-          ["Audit ohne Geheimwerte", "Protokolliert werden Zugriff, Zweck und Entscheidung, aber kein Secret."],
-        ].map(([heading, text]) => (
-          <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
-            <h3 class="font-semibold text-zinc-100">{heading}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-zinc-400">{text}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section id="cli" class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
-      <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-        <div>
-          <p class="text-sm uppercase tracking-widest text-emerald-300">CLI-Prototyp</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Jetzt schon lokal ausprobieren.</h2>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">AAIOS</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Das Betriebssystem hinter der Umsetzung.</h2>
           <p class="mt-4 text-zinc-400">
-            Die Demo zeigt das Prinzip. Der CLI-Prototyp ist der erste echte lokale AI Tresor: verschluesselt, mit Freigabe, Audit und kontrollierter Uebergabe an lokale Prozesse.
+            AAIOS verbindet Analyse, Content, SEO, Ads, Datenstruktur, externe Plattformen und Agentenarbeit in einem kontrollierten Workspace.
           </p>
-          <div class="mt-6 rounded-md border border-amber-300/30 bg-amber-300/10 p-4 text-sm leading-relaxed text-amber-100">
-            Der CLI-Prototyp ist fuer technische Early-Access-Tests gedacht. Echte Verkaufspakete und Desktop-App folgen danach.
-          </div>
+          <p class="mt-4 text-zinc-500">
+            Die Entwicklung läuft mit spezialisierten KI-Coding-Agenten: ein Agent für Backend-Logik, ein Operator-Coworker für Frontend- und Browser-Aufgaben via MCP.
+          </p>
         </div>
-
-        <div class="rounded-lg border border-zinc-800 bg-zinc-950">
-          <div class="border-b border-zinc-800 px-5 py-4">
-            <p class="font-mono text-xs uppercase tracking-widest text-zinc-500">Quickstart</p>
-          </div>
-          <div class="space-y-5 p-5">
-            <div class="font-mono text-sm text-zinc-300">
-              <pre class="overflow-x-auto rounded-md bg-[#080a09] p-4 leading-relaxed"><code>./scripts/build-ki-tresor.sh
-./dist/ki-tresor/ki-tresor init
-./dist/ki-tresor/ki-tresor add
-./dist/ki-tresor/ki-tresor request openai-api --purpose "Lokaler Test"</code></pre>
+        <div class="grid gap-5 md:grid-cols-3">
+          {products.map((product) => (
+            <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
+              <p class="font-mono text-xs uppercase tracking-widest text-emerald-300">{product.eyebrow}</p>
+              <h3 class="mt-5 text-xl font-semibold text-zinc-50">{product.name}</h3>
+              <p class="mt-4 text-sm leading-relaxed text-zinc-400">{product.text}</p>
+              {product.href && (
+                <a
+                  href={product.href}
+                  target={product.href.startsWith("http") ? "_blank" : undefined}
+                  rel={product.href.startsWith("http") ? "noreferrer noopener" : undefined}
+                  class="mt-6 inline-flex text-sm font-semibold text-emerald-300 transition hover:text-emerald-200"
+                >
+                  {product.cta}
+                </a>
+              )}
             </div>
-            <div class="grid gap-3 sm:grid-cols-3">
-              <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
-                <p class="text-sm font-semibold text-zinc-100">1. Bauen</p>
-                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Erstellt eine lokale Binary im `dist`-Ordner.</p>
-              </div>
-              <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
-                <p class="text-sm font-semibold text-zinc-100">2. Fuellen</p>
-                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Speichert API-Keys oder Projektzugange lokal verschluesselt.</p>
-              </div>
-              <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
-                <p class="text-sm font-semibold text-zinc-100">3. Freigeben</p>
-                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Erlaubt Nutzung pro Zweck und schreibt Audit-Metadaten.</p>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
 
     <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
-      <div class="mb-8">
-        <p class="text-sm uppercase tracking-widest text-emerald-300">Pakete</p>
-        <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Einmal kaufen. Lokal behalten.</h2>
-        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400">
-          Der Founders Access ist der fruehe Einstieg fuer die ersten Nutzer. Personal und Pro werden die spaeteren Standardpakete, Team/Agentur folgt nach der Desktop-Version.
+      <div class="mb-8 max-w-3xl">
+        <p class="text-sm uppercase tracking-widest text-emerald-300">Praxis statt Folien</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Zwei Pilotkunden laufen bereits im System.</h2>
+        <p class="mt-4 text-zinc-400">
+          Flow Code Labs baut nicht abstrakt. Die ersten Kundenprozesse werden im AAIOS betreut, ausgewertet und schrittweise automatisiert.
         </p>
       </div>
-      <div class="grid gap-5 lg:grid-cols-4">
-        {[
-          ["Founders Access", "19 Euro", "Limitierter Fruehzugang", "Beta-Zugang, Updates bis Version 1.0 und direkter Einfluss auf die Produktentwicklung.", "Jetzt"],
-          ["Personal", "49 Euro", "Einzelpersonen & Freelancer", "Lokaler Tresor, unbegrenzte Eintraege, Freigabe-Workflow und Audit ohne Geheimwerte.", "Geplant"],
-          ["Pro", "79 Euro", "Power-User", "Zusaetzlich Backup/Export, mehrere lokale Tool-Profile und mehr Komfort in der Desktop-App.", "Geplant"],
-          ["Team / Agentur", "149-249 Euro", "Spaetere Ausbaustufe", "Mehrere Plaetze, Kundenprofile, Agentur-Projekte und gemeinsame Freigaberegeln.", "Roadmap"],
-        ].map(([name, price, audience, text, badge]) => (
-          <div
-            class={`rounded-lg border p-6 ${
-              name === "Founders Access"
-                ? "border-emerald-400/60 bg-emerald-400/[0.07] shadow-[0_0_50px_rgba(16,185,129,0.12)]"
-                : "border-zinc-800 bg-zinc-950"
-            }`}
-          >
-            <div class="flex items-center justify-between gap-3">
-              <h3 class="text-lg font-semibold text-zinc-50">{name}</h3>
-              <span
-                class={`rounded px-2 py-1 text-xs ${
-                  name === "Founders Access" ? "bg-emerald-400 text-zinc-950" : "bg-zinc-800 text-zinc-400"
-                }`}
-              >
-                {badge}
-              </span>
-            </div>
-            <p class="mt-6 text-3xl font-semibold tracking-normal text-zinc-50">{price}</p>
-            <p class="mt-2 text-sm text-emerald-300">{audience}</p>
-            <p class="mt-5 text-sm leading-relaxed text-zinc-400">{text}</p>
-            {name === "Founders Access" && (
-              <a
-                href="#early-access"
-                class="mt-6 inline-flex w-full items-center justify-center rounded-md bg-emerald-400 px-4 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300"
-              >
-                Founders Platz sichern
-              </a>
-            )}
-          </div>
-        ))}
+      <div class="grid gap-5 lg:grid-cols-2">
+        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-zinc-500">Pilot 01</p>
+          <h3 class="mt-4 text-2xl font-semibold text-zinc-50">B.A.R.T. Rohrtechnik</h3>
+          <p class="mt-4 text-sm leading-relaxed text-zinc-400">
+            Erklärungsbedürftige Leistung, lokale Sichtbarkeit, Content, Leadtracking, Social Assets und laufende technische Marketing-Automation.
+          </p>
+        </div>
+        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-zinc-500">Pilot 02</p>
+          <h3 class="mt-4 text-2xl font-semibold text-zinc-50">KMU-Pilot im Aufbau</h3>
+          <p class="mt-4 text-sm leading-relaxed text-zinc-400">
+            Audit, Website-/Lead-System, Ads-Logik, CRM-nahe Prozesse und AAIOS-gestützte Betreuung als wiederverwendbares Modell.
+          </p>
+        </div>
       </div>
     </section>
 
-    <section id="early-access" class="mx-auto max-w-7xl px-6 pb-20 sm:px-8">
+    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
+      <div class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+        <div class="mb-8 max-w-3xl">
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Angebote</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Von der Analyse bis zum laufenden System.</h2>
+        </div>
+        <div class="grid gap-5 lg:grid-cols-3">
+          {offers.map(([number, heading, text]) => (
+            <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
+              <span class="font-mono text-sm text-emerald-300">{number}</span>
+              <h3 class="mt-5 text-xl font-semibold text-zinc-50">{heading}</h3>
+              <p class="mt-4 text-sm leading-relaxed text-zinc-400">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Audit-Ergebnis</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Am Ende steht kein Ideenpapier, sondern ein Bauplan.</h2>
+          <p class="mt-4 text-zinc-400">
+            Der Audit soll nicht beeindrucken, sondern entscheiden helfen. Was lohnt sich jetzt, was braucht Vorbereitung und was ist nur Ablenkung?
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {outcomes.map((outcome, index) => (
+            <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
+              <span class="font-mono text-sm text-emerald-300">{String(index + 1).padStart(2, "0")}</span>
+              <p class="mt-4 font-semibold leading-snug text-zinc-100">{outcome}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
+      <div class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+        <div class="mb-8 max-w-3xl">
+          <p class="text-sm uppercase tracking-widest text-emerald-300">FAQ</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Kurz geklärt.</h2>
+        </div>
+        <div class="grid gap-4 lg:grid-cols-2">
+          {faqs.map(([question, answer]) => (
+            <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
+              <h3 class="font-semibold text-zinc-100">{question}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-zinc-400">{answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
       <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6 sm:p-8 lg:p-10">
         <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <p class="text-sm uppercase tracking-widest text-emerald-300">Early Access</p>
-            <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Reserviere deinen Founders Access.</h2>
+            <p class="text-sm uppercase tracking-widest text-emerald-300">Kontakt</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Erstes Audit-Gespräch anfragen.</h2>
             <p class="mt-4 text-zinc-400">
-              Trag dich fuer den 19-Euro-Founders-Zugang ein. Du bekommst zuerst Bescheid, sobald der lokale AI Tresor testbar ist.
+              Schreib uns kurz, wenn du prüfen willst, welche Prozesse in deinem Unternehmen sinnvoll automatisiert werden können.
             </p>
             <div class="mt-6 grid gap-3 text-sm text-zinc-400 sm:grid-cols-3">
               <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
-                <p class="font-semibold text-zinc-100">19 Euro</p>
-                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Limitierter Einstiegspreis fuer fruehe Nutzer.</p>
+                <p class="font-semibold text-zinc-100">KMU-Fokus</p>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Praktische Systeme statt Enterprise-Theater.</p>
               </div>
               <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
-                <p class="font-semibold text-zinc-100">Keine Zahlung</p>
-                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Erst Reservierung, Checkout folgt separat.</p>
+                <p class="font-semibold text-zinc-100">Technisch</p>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Audit, Architektur, Umsetzung und Betrieb.</p>
               </div>
               <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
-                <p class="font-semibold text-zinc-100">Keine Secrets</p>
-                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Keine API-Keys, Passwoerter oder Codes eintragen.</p>
+                <p class="font-semibold text-zinc-100">Produktnah</p>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-500">AAIOS und AI Tresor wachsen aus realen Faellen.</p>
               </div>
             </div>
           </div>
           <div>
-            <SignupForm intent="founders-access" />
+            <SignupForm intent="flow-code-audit" />
           </div>
         </div>
       </div>
     </section>
 
     <footer class="mx-auto flex max-w-7xl flex-col gap-4 border-t border-zinc-900 px-6 py-8 text-sm text-zinc-500 sm:px-8 md:flex-row md:items-center md:justify-between">
-      <span>© 2026 AI Tresor</span>
+      <span>© 2026 Flow Code Labs</span>
       <div class="flex flex-wrap gap-x-5 gap-y-2">
         <a href="/impressum" class="transition hover:text-zinc-300">Impressum</a>
         <a href="/datenschutz" class="transition hover:text-zinc-300">Datenschutz</a>
       </div>
     </footer>
   </main>
-
-  <script>
-    const entries = Array.from(document.querySelectorAll(".demo-entry"));
-    const title = document.getElementById("demo-title");
-    const result = document.getElementById("demo-result");
-    const audit = document.getElementById("demo-audit");
-    const approve = document.getElementById("demo-approve");
-    const deny = document.getElementById("demo-deny");
-
-    let selected = {
-      id: "plesk-kunde-a",
-      name: "Plesk Kunde A",
-      category: "Hosting",
-    };
-
-    function setSelected(button) {
-      selected = {
-        id: button.dataset.entry || "unknown",
-        name: button.dataset.name || "Unbekannter Zugang",
-        category: button.dataset.category || "Zugang",
-      };
-      entries.forEach((entry) => {
-        entry.classList.remove("border-emerald-400/50", "bg-emerald-400/10");
-        entry.classList.add("border-zinc-800", "bg-zinc-900/60");
-      });
-      button.classList.add("border-emerald-400/50", "bg-emerald-400/10");
-      title.textContent = selected.name;
-      result.textContent = "wartet auf Entscheidung";
-      result.className = "text-zinc-300";
-    }
-
-    function addAudit(status) {
-      const allowed = status === "approved";
-      result.textContent = allowed ? "secret-present" : "blocked";
-      result.className = allowed ? "text-emerald-300" : "text-red-300";
-
-      const row = document.createElement("div");
-      row.className = "rounded-md border border-zinc-800 bg-zinc-900/70 p-3";
-      row.innerHTML = `
-        <p class="${allowed ? "text-emerald-300" : "text-red-300"}">${allowed ? "approved" : "denied"}</p>
-        <p class="mt-1 text-zinc-300">${selected.id} / Demo-Freigabe</p>
-        <p class="mt-1 text-xs text-zinc-500">tool=codex · secret value hidden</p>
-      `;
-      if (audit) {
-        const first = audit.querySelector("div");
-        if (first?.textContent?.includes("Noch keine Demo")) {
-          audit.innerHTML = "";
-        }
-        audit.prepend(row);
-      }
-    }
-
-    entries.forEach((entry) => {
-      entry.addEventListener("click", () => setSelected(entry));
-    });
-    approve?.addEventListener("click", () => addAudit("approved"));
-    deny?.addEventListener("click", () => addAudit("denied"));
-  </script>
 </Layout>

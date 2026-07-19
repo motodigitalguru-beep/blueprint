@@ -6,7 +6,11 @@ export const prerender = false;
 
 const BodySchema = z.object({
   email: z.string().email().max(254),
-  intent: z.enum(["early-access", "founders-access"]).optional().default("founders-access"),
+  intent: z.enum(["early-access", "founders-access", "flow-code-audit"]).optional().default("flow-code-audit"),
+  name: z.string().trim().max(120).optional().default(""),
+  company: z.string().trim().max(160).optional().default(""),
+  website: z.string().trim().max(240).optional().default(""),
+  message: z.string().trim().max(2000).optional().default(""),
 });
 
 function json(status: number, body: Record<string, unknown>): Response {
@@ -53,8 +57,13 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const resend = new Resend(apiKey);
-  const { email, intent } = parsed.data;
-  const intentLabel = intent === "founders-access" ? "Founders Access" : "Early Access";
+  const { email, intent, name, company, website, message } = parsed.data;
+  const intentLabel =
+    intent === "flow-code-audit"
+      ? "Audit-Anfrage"
+      : intent === "founders-access"
+        ? "Founders Access"
+        : "Early Access";
 
   // 1. Add to Resend audience.
   try {
@@ -81,39 +90,71 @@ export const POST: APIRoute = async ({ request }) => {
 
   // 2. Send confirmation + owner-notification in parallel.
   // Failures here are logged but don't fail the signup — the contact is already in the list.
-  const fromAddress = `AI Tresor <${fromEmail}>`;
+  const fromAddress = `Flow Code Labs <${fromEmail}>`;
   const safeEmail = escapeHtml(email);
+  const safeName = escapeHtml(name || "-");
+  const safeCompany = escapeHtml(company || "-");
+  const safeWebsite = escapeHtml(website || "-");
+  const safeMessage = escapeHtml(message || "-").replace(/\n/g, "<br>");
   const ts = new Date().toISOString();
+  const isAudit = intent === "flow-code-audit";
 
   const [confirmation, notification] = await Promise.allSettled([
     resend.emails.send({
       from: fromAddress,
       to: email,
-      subject: `Dein AI Tresor ${intentLabel} ist vorgemerkt`,
-      html: `<p>Hey,</p>
-<p>du bist fuer den AI Tresor ${intentLabel} vorgemerkt. Wir melden uns, sobald der lokale AI Tresor getestet werden kann — kein Spam, keine fremden Listen.</p>
+      subject: isAudit ? "Deine Flow Code Labs Anfrage ist angekommen" : `Dein AI Tresor ${intentLabel} ist vorgemerkt`,
+      html: isAudit ? `<p>Hey,</p>
+<p>danke für deine Anfrage an Flow Code Labs. Wir melden uns mit den nächsten Schritten für ein erstes Audit-Gespräch.</p>
+<p>Wichtig: Bitte sende uns keine Zugangsdaten, Passwörter, API-Keys oder Recovery-Codes per E-Mail oder Formular.</p>
+<p>Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adresse (${safeEmail}) wird für nichts anderes genutzt.</p>
+<p>— Flow Code Labs</p>` : `<p>Hey,</p>
+<p>du bist für den AI Tresor ${intentLabel} vorgemerkt. Wir melden uns, sobald der lokale AI Tresor getestet werden kann — kein Spam, keine fremden Listen.</p>
 <p>Hinweis: Das ist noch keine Zahlung und kein Kaufvertrag. Der geplante Founders-Preis liegt bei 19 Euro.</p>
-<p>Wichtig: Bitte sende uns keine Zugangsdaten, Passwoerter, API-Keys oder Recovery-Codes per E-Mail oder Formular.</p>
-<p>Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adresse (${safeEmail}) wird fuer nichts anderes genutzt.</p>
+<p>Wichtig: Bitte sende uns keine Zugangsdaten, Passwörter, API-Keys oder Recovery-Codes per E-Mail oder Formular.</p>
+<p>Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adresse (${safeEmail}) wird für nichts anderes genutzt.</p>
 <p>— AI Tresor</p>`,
-      text: `Hey,
+      text: isAudit ? `Hey,
 
-du bist fuer den AI Tresor ${intentLabel} vorgemerkt. Wir melden uns, sobald der lokale AI Tresor getestet werden kann — kein Spam, keine fremden Listen.
+danke für deine Anfrage an Flow Code Labs. Wir melden uns mit den nächsten Schritten für ein erstes Audit-Gespräch.
+
+Wichtig: Bitte sende uns keine Zugangsdaten, Passwörter, API-Keys oder Recovery-Codes per E-Mail oder Formular.
+
+Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adresse (${email}) wird für nichts anderes genutzt.
+
+— Flow Code Labs` : `Hey,
+
+du bist für den AI Tresor ${intentLabel} vorgemerkt. Wir melden uns, sobald der lokale AI Tresor getestet werden kann — kein Spam, keine fremden Listen.
 
 Hinweis: Das ist noch keine Zahlung und kein Kaufvertrag. Der geplante Founders-Preis liegt bei 19 Euro.
 
-Wichtig: Bitte sende uns keine Zugangsdaten, Passwoerter, API-Keys oder Recovery-Codes per E-Mail oder Formular.
+Wichtig: Bitte sende uns keine Zugangsdaten, Passwörter, API-Keys oder Recovery-Codes per E-Mail oder Formular.
 
-Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adresse (${email}) wird fuer nichts anderes genutzt.
+Wenn du dich nicht eingetragen hast, ignoriere diese Mail einfach — deine Adresse (${email}) wird für nichts anderes genutzt.
 
 — AI Tresor`,
     }),
     resend.emails.send({
       from: fromAddress,
       to: notifyEmail,
-      subject: `New AI Tresor ${intentLabel}: ${email}`,
-      html: `<p>New AI Tresor ${intentLabel}: <strong>${safeEmail}</strong></p><p>${ts}</p>`,
-      text: `New AI Tresor ${intentLabel}: ${email}\n${ts}`,
+      subject: `New Flow Code Labs ${intentLabel}: ${email}`,
+      html: isAudit
+        ? `<p>New Flow Code Labs ${intentLabel}: <strong>${safeEmail}</strong></p>
+<p><strong>Name:</strong> ${safeName}<br>
+<strong>Unternehmen:</strong> ${safeCompany}<br>
+<strong>Website:</strong> ${safeWebsite}</p>
+<p><strong>Anliegen:</strong><br>${safeMessage}</p>
+<p>${ts}</p>`
+        : `<p>New Flow Code Labs ${intentLabel}: <strong>${safeEmail}</strong></p><p>${ts}</p>`,
+      text: isAudit
+        ? `New Flow Code Labs ${intentLabel}: ${email}
+Name: ${name || "-"}
+Unternehmen: ${company || "-"}
+Website: ${website || "-"}
+Anliegen:
+${message || "-"}
+${ts}`
+        : `New Flow Code Labs ${intentLabel}: ${email}\n${ts}`,
     }),
   ]);
 

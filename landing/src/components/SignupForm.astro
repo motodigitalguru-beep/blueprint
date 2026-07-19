@@ -1,31 +1,79 @@
 ---
 interface Props {
-  intent?: "early-access" | "founders-access";
+  intent?: "early-access" | "founders-access" | "flow-code-audit";
 }
 
-const { intent = "founders-access" } = Astro.props;
+const { intent = "flow-code-audit" } = Astro.props;
+const isAudit = intent === "flow-code-audit";
 ---
 
 <form id="signup-form" class="max-w-xl">
   <input type="hidden" name="intent" value={intent} />
-  <div class="flex flex-col gap-3 sm:flex-row">
-    <input
-      type="email"
-      name="email"
-      required
-      autocomplete="email"
-      placeholder="du@beispiel.de"
-      class="flex-1 rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-    />
-    <button
-      type="submit"
-      class="whitespace-nowrap rounded-lg bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-glow disabled:cursor-not-allowed disabled:opacity-50"
-    >
-      Founders Access reservieren
-    </button>
+  <div class="grid gap-3">
+    {isAudit && (
+      <div class="grid gap-3 sm:grid-cols-2">
+        <input
+          type="text"
+          name="name"
+          autocomplete="name"
+          placeholder="Name"
+          class="rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+        />
+        <input
+          type="text"
+          name="company"
+          autocomplete="organization"
+          placeholder="Unternehmen"
+          class="rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+        />
+      </div>
+    )}
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <input
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="name@unternehmen.de"
+        class="flex-1 rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+      />
+      {!isAudit && (
+        <button
+          type="submit"
+          class="whitespace-nowrap rounded-lg bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-glow disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Founders Access reservieren
+        </button>
+      )}
+    </div>
+    {isAudit && (
+      <>
+        <input
+          type="url"
+          name="website"
+          autocomplete="url"
+          placeholder="Website oder Domain"
+          class="rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+        />
+        <textarea
+          name="message"
+          rows="4"
+          placeholder="Was soll geprüft oder automatisiert werden?"
+          class="resize-none rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+        ></textarea>
+        <button
+          type="submit"
+          class="rounded-lg bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-glow disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Audit anfragen
+        </button>
+      </>
+    )}
   </div>
   <p class="mt-3 text-xs leading-relaxed text-zinc-500">
-    19 Euro Founders Access. Noch keine Zahlung, kein Kaufvertrag, keine Zugangsdaten eingeben.
+    {isAudit
+      ? "Kurze Kontaktaufnahme für ein erstes Audit-Gespräch. Bitte keine Passwörter, API-Keys oder Zugangsdaten senden."
+      : "19 Euro Founders Access. Noch keine Zahlung, kein Kaufvertrag, keine Zugangsdaten eingeben."}
   </p>
 </form>
 
@@ -61,7 +109,9 @@ const { intent = "founders-access" } = Astro.props;
         }
         form.reset();
         message.className = "mt-3 text-sm min-h-[1.25rem] text-emerald-400";
-        message.textContent = "Dein AI-Tresor-Founders-Platz ist vorgemerkt. Wir melden uns mit den naechsten Schritten.";
+        message.textContent = intent === "flow-code-audit"
+          ? "Danke. Deine Flow-Code-Labs-Anfrage ist angekommen. Wir melden uns mit den nächsten Schritten."
+          : "Dein AI-Tresor-Founders-Platz ist vorgemerkt. Wir melden uns mit den nächsten Schritten.";
       } catch (err) {
         const msg = err instanceof Error ? err.message : "Something went wrong";
         message.className = "mt-3 text-sm min-h-[1.25rem] text-red-400";

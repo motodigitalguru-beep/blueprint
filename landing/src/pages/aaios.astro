@@ -1,0 +1,262 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SignupForm from "../components/SignupForm.astro";
+
+const title = "AAIOS — KI-Workspace für Automation, Marketing und Agentenarbeit";
+const description =
+  "AAIOS ist der KI-gestützte Workspace von Flow Code Labs für Audits, Marketing, Datenflüsse, Agentenarbeit und Automationssysteme in KMU.";
+
+const modules = [
+  ["Audit", "Prozesse, Website, CRM, Daten und Engpässe strukturiert erfassen."],
+  ["Marketing", "Content, SEO, Social Assets, Ads und Conversion-Events planen und auswerten."],
+  ["Automation", "Wiederkehrende Aufgaben in Workflows übersetzen und schrittweise produktiv machen."],
+  ["Agenten", "Backend- und Frontend-/Operator-Agenten kontrolliert in die Entwicklung einbinden."],
+  ["Daten", "Kundenwissen, Kampagnenwerte und Prozessinformationen wiederverwendbar halten."],
+  ["Betrieb", "Ergebnisse messen, Varianten prüfen, nächste Schritte dokumentieren."],
+];
+
+const services = [
+  ["KI-Audit", "Automatisierungspotenziale, Risiken und nächste technische Schritte erkennen."],
+  ["KI-Automatisierung", "Wiederkehrende Aufgaben in steuerbare Workflows und Agentenprozesse überführen."],
+  ["Social-Media-Automation", "Content, Kampagnenideen, Veröffentlichungslogik und Auswertung systematisieren."],
+  ["Website-Analyse", "Sichtbarkeit, Struktur, Conversion, Tracking und technische Grundlagen prüfen."],
+  ["Prozessautomatisierung", "Abläufe aus Marketing, Vertrieb und Backoffice messbar entlasten."],
+  ["AAIOS Connectoren", "Eigene oder externe Connectoren in bestehende Systeme und Geschäftsprozesse einbinden."],
+];
+
+const flow = [
+  ["01", "Analyse", "AAIOS sammelt die Ausgangslage: Prozesse, Seiten, Kampagnen, Datenquellen und technische Reibung."],
+  ["02", "Planung", "Aus dem Befund entsteht ein priorisierter Arbeitsplan für Automationen, Inhalte und technische Umsetzung."],
+  ["03", "Umsetzung", "Code-Agenten, Operator-Aufgaben und menschliche Freigaben arbeiten in einem kontrollierten Ablauf zusammen."],
+  ["04", "Optimierung", "Ergebnisse, Leads, Content-Varianten und Automationen werden laufend geprüft und verbessert."],
+];
+
+const useCases = [
+  "Leadstrecken und Kontaktwege systematisch verbessern",
+  "Landingpages, Content und Ads aus einem gemeinsamen Kontext steuern",
+  "CRM-nahe Aufgaben und Follow-ups vorbereiten",
+  "Website-/SEO-Befunde in konkrete Arbeitsschritte übersetzen",
+  "KI-Agenten kontrolliert an Backend- und Frontend-Aufgaben beteiligen",
+  "Pilotkunden betreuen und Erkenntnisse wiederverwendbar machen",
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "AAIOS",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  url: "https://aaios.de/",
+  creator: {
+    "@type": "Organization",
+    name: "Flow Code Labs",
+    url: "https://flow-code-labs.io/",
+  },
+  description,
+  featureList: services.map(([name]) => name),
+  offers: {
+    "@type": "Offer",
+    category: "KI-Automatisierungsplattform",
+    availability: "https://schema.org/PreOrder",
+  },
+};
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <main class="min-h-screen bg-[#080a09] text-zinc-100">
+    <section class="border-b border-zinc-800/80">
+      <div class="mx-auto max-w-7xl px-6 py-8 sm:px-8">
+        <nav class="flex items-center justify-between text-sm text-zinc-400">
+          <a href="/" class="flex items-center gap-3 font-mono text-zinc-200" aria-label="Flow Code Labs Start">
+            <span class="grid h-8 w-8 place-items-center rounded-md border border-emerald-400/40 bg-emerald-400/10 text-xs font-semibold text-emerald-200">FCL</span>
+            <span>Flow Code Labs</span>
+          </a>
+          <div class="flex items-center gap-3">
+            <a href="/ki-audit" class="hidden text-xs font-medium text-zinc-400 transition hover:text-emerald-200 sm:inline">KI-Audit</a>
+            <a href="/#kontakt" class="rounded-md border border-zinc-700 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-emerald-400 hover:text-emerald-200">
+              Gespräch anfragen
+            </a>
+          </div>
+        </nav>
+
+        <div class="grid gap-10 py-20 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:py-28">
+          <div>
+            <p class="mb-5 inline-flex rounded-md border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-xs font-medium text-emerald-200">
+              AAIOS · aaios.de
+            </p>
+            <h1 class="max-w-4xl text-4xl font-semibold leading-[1.04] tracking-normal text-zinc-50 sm:text-6xl">
+              Das KI-Betriebssystem für Arbeit, die nicht liegen bleiben darf.
+            </h1>
+            <p class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
+              AAIOS erstellt, analysiert und automatisiert Websites, Social-Media-Marketing, Content und mandantenbezogene Arbeitsprozesse. So werden aus Ideen produktive Abläufe.
+            </p>
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#kontakt" class="inline-flex items-center justify-center rounded-md bg-emerald-400 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300">
+                AAIOS-Gespräch anfragen
+              </a>
+              <a href="#module" class="inline-flex items-center justify-center rounded-md border border-zinc-700 px-5 py-3 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-900">
+                Module ansehen
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-lg border border-zinc-800 bg-zinc-950 shadow-2xl shadow-emerald-950/20">
+            <div class="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+              </div>
+              <span class="font-mono text-xs text-zinc-500">aaios / workspace</span>
+            </div>
+            <div class="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
+              <div class="border-b border-zinc-800 p-5 lg:border-b-0 lg:border-r">
+                <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Eingang</p>
+                <div class="space-y-3">
+                  {["Audit", "Content", "Leads", "Agent Tasks"].map((item) => (
+                    <div class="rounded-md border border-zinc-800 bg-zinc-900/70 p-3">
+                      <p class="text-sm font-medium text-zinc-100">{item}</p>
+                      <p class="mt-2 font-mono text-xs text-zinc-500">status: bereit</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div class="p-5">
+                <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Systemlogik</p>
+                <ol class="space-y-4">
+                  {flow.map(([number, heading, text]) => (
+                    <li class="flex gap-4 rounded-md border border-zinc-800 bg-[#080a09] p-4">
+                      <span class="font-mono text-sm text-emerald-300">{number}</span>
+                      <span>
+                        <span class="block font-semibold text-zinc-100">{heading}</span>
+                        <span class="mt-1 block text-sm leading-relaxed text-zinc-400">{text}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-zinc-800/80 bg-zinc-950/60">
+      <div class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+        <div class="mb-8 max-w-3xl">
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Leistungen</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Was AAIOS für Unternehmen leistet.</h2>
+          <p class="mt-4 text-zinc-400">
+            Die Plattform erhöht digitale Sichtbarkeit, erkennt Automatisierungspotenziale per Audit und kann über eigene oder externe Connectoren in laufende Geschäftsprozesse eingebunden werden.
+          </p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {services.map(([heading, text]) => (
+            <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
+              <h2 class="text-xl font-semibold text-zinc-50">{heading}</h2>
+              <p class="mt-4 text-sm leading-relaxed text-zinc-400">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="module" class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+      <div class="mb-8 max-w-3xl">
+        <p class="text-sm uppercase tracking-widest text-emerald-300">Module</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Ein Workspace für zusammenhängende Arbeit.</h2>
+        <p class="mt-4 text-zinc-400">
+          AAIOS ist kein einzelner Chatbot. Es ist die Systemschicht, die Befunde, Aufgaben, Inhalte, Daten und Agentenarbeit verbindet.
+        </p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {modules.map(([heading, text]) => (
+          <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
+            <h3 class="text-xl font-semibold text-zinc-50">{heading}</h3>
+            <p class="mt-4 text-sm leading-relaxed text-zinc-400">{text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
+      <div class="mx-auto grid max-w-7xl gap-8 px-6 py-20 sm:px-8 lg:grid-cols-[0.82fr_1.18fr]">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Praxis</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Gebaut aus echten Pilotkunden, nicht aus Folien.</h2>
+          <p class="mt-4 text-zinc-400">
+            AAIOS entsteht dort, wo Arbeit wirklich anfällt: bei Kundenprozessen, Marketingausgaben, Landingpages, Leads, Content, CRM-Nähe und technischer Umsetzung.
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
+            <p class="font-mono text-xs uppercase tracking-widest text-zinc-500">Pilot 01</p>
+            <h3 class="mt-4 text-xl font-semibold text-zinc-50">B.A.R.T. Rohrtechnik</h3>
+            <p class="mt-4 text-sm leading-relaxed text-zinc-400">
+              Sichtbarkeit, Erklärcontent, Leadtracking, Social Assets und laufende Marketing-Automation werden im System zusammengeführt.
+            </p>
+          </div>
+          <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
+            <p class="font-mono text-xs uppercase tracking-widest text-zinc-500">Pilot 02</p>
+            <h3 class="mt-4 text-xl font-semibold text-zinc-50">KMU-Automation</h3>
+            <p class="mt-4 text-sm leading-relaxed text-zinc-400">
+              Audit, Website-/Lead-System, Ads-Logik und wiederverwendbare Automationsmuster werden als Modell aufgebaut.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Anwendungsfälle</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Wofür AAIOS eingesetzt wird.</h2>
+          <p class="mt-4 text-zinc-400">
+            Der erste Nutzen liegt dort, wo Unternehmen heute schon Daten, Anfragen und Aufgaben haben, aber keine durchgängige Steuerung.
+          </p>
+        </div>
+        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
+          <ul class="grid gap-4 sm:grid-cols-2">
+            {useCases.map((item) => (
+              <li class="flex gap-3 text-sm leading-relaxed text-zinc-300">
+                <span class="mt-1 h-2 w-2 rounded-full bg-emerald-400"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="border-t border-zinc-800/80 bg-zinc-950/60">
+      <div class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+        <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6 sm:p-8 lg:p-10">
+          <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <div>
+              <p class="text-sm uppercase tracking-widest text-emerald-300">Kontakt</p>
+              <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">AAIOS für dein Unternehmen prüfen.</h2>
+              <p class="mt-4 text-zinc-400">
+                Beschreib kurz dein Unternehmen und den Prozess, der heute noch manuell, unklar oder zu langsam läuft.
+              </p>
+            </div>
+            <div>
+              <SignupForm intent="flow-code-audit" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mx-auto flex max-w-7xl flex-col gap-4 border-t border-zinc-900 px-6 py-8 text-sm text-zinc-500 sm:px-8 md:flex-row md:items-center md:justify-between">
+      <span>© 2026 Flow Code Labs · AAIOS</span>
+      <div class="flex flex-wrap gap-x-5 gap-y-2">
+        <a href="/" class="transition hover:text-zinc-300">Start</a>
+        <a href="/ki-audit" class="transition hover:text-zinc-300">KI-Audit</a>
+        <a href="/impressum" class="transition hover:text-zinc-300">Impressum</a>
+        <a href="/datenschutz" class="transition hover:text-zinc-300">Datenschutz</a>
+      </div>
+    </footer>
+  </main>
+</Layout>
