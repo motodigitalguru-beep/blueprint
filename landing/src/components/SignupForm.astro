@@ -9,6 +9,16 @@ const isAudit = intent === "flow-code-audit";
 
 <form id="signup-form" class="max-w-xl">
   <input type="hidden" name="intent" value={intent} />
+  {isAudit && (
+    <input
+      type="text"
+      name="hp"
+      autocomplete="off"
+      tabindex="-1"
+      aria-hidden="true"
+      class="hidden"
+    />
+  )}
   <div class="grid gap-3">
     {isAudit && (
       <div class="grid gap-3 sm:grid-cols-2">
@@ -65,14 +75,14 @@ const isAudit = intent === "flow-code-audit";
           type="submit"
           class="rounded-lg bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-glow disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Mail vorbereiten
+          Audit anfragen
         </button>
       </>
     )}
   </div>
   <p class="mt-3 text-xs leading-relaxed text-zinc-500">
     {isAudit
-      ? "Die Anfrage wird als vorbereitete E-Mail an kontakt@flow-code-labs.io geöffnet. Bitte keine Passwörter, API-Keys oder Zugangsdaten senden."
+      ? "Die Anfrage geht an Flow Code Labs. Bitte keine Passwörter, API-Keys oder Zugangsdaten senden."
       : "19 Euro Founders Access. Noch keine Zahlung, kein Kaufvertrag, keine Zugangsdaten eingeben."}
   </p>
 </form>
@@ -94,31 +104,45 @@ const isAudit = intent === "flow-code-audit";
       const intent = formData.get("intent")?.toString().trim() || "founders-access";
 
       if (intent === "flow-code-audit") {
-        const name = formData.get("name")?.toString().trim() || "-";
-        const company = formData.get("company")?.toString().trim() || "-";
-        const website = formData.get("website")?.toString().trim() || "-";
-        const note = formData.get("message")?.toString().trim() || "-";
-        const subject = `Flow Code Labs Audit-Anfrage: ${company !== "-" ? company : email}`;
-        const body = [
-          "Hallo Flow Code Labs,",
-          "",
-          "ich möchte ein erstes Audit-Gespräch anfragen.",
-          "",
-          `Name: ${name}`,
-          `Unternehmen: ${company}`,
-          `E-Mail: ${email}`,
-          `Website/Domain: ${website}`,
-          "",
-          "Anliegen:",
-          note,
-          "",
-          "Hinweis: Ich sende keine Passwörter, API-Keys oder Zugangsdaten per E-Mail.",
-        ].join("\n");
+        const payload = {
+          name: formData.get("name")?.toString().trim() || "",
+          company: formData.get("company")?.toString().trim() || "",
+          website: formData.get("website")?.toString().trim() || "",
+          email,
+          message: formData.get("message")?.toString().trim() || "",
+          source: "flow-code-labs.io",
+          hp: formData.get("hp")?.toString().trim() || "",
+        };
 
-        const href = `mailto:kontakt@flow-code-labs.io?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        window.location.href = href;
-        message.className = "mt-3 text-sm min-h-[1.25rem] text-emerald-400";
-        message.textContent = "Mailfenster geöffnet. Falls nichts passiert, schreib direkt an kontakt@flow-code-labs.io.";
+        button.disabled = true;
+        message.textContent = "";
+        message.className = "mt-3 text-sm min-h-[1.25rem] text-zinc-400";
+        message.textContent = "Anfrage wird an Flow Code Labs gesendet...";
+
+        try {
+          const res = await fetch("/api/leads", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok || data?.ok === false) {
+            throw new Error(data?.error || "Anfrage konnte nicht gespeichert werden.");
+          }
+
+          form.reset();
+          message.className = "mt-3 text-sm min-h-[1.25rem] text-emerald-400";
+          message.textContent = data?.dedup
+            ? "Danke. Deine Anfrage liegt bereits vor, wir melden uns mit den nächsten Schritten."
+            : "Danke. Deine Anfrage ist angekommen. Wir melden uns mit den nächsten Schritten.";
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : "Anfrage konnte nicht gespeichert werden.";
+          message.className = "mt-3 text-sm min-h-[1.25rem] text-red-400";
+          message.textContent = `${msg} Bitte schreib alternativ direkt an kontakt@flow-code-labs.io.`;
+        } finally {
+          button.disabled = false;
+        }
         return;
       }
 
