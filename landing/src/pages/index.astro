@@ -52,6 +52,12 @@ const outcomes = [
   "Entscheidungsvorlage: was bauen, was lassen, was später kommt",
 ];
 
+const auditProcess = [
+  ["1", "Kurzgespräch", "Wir klären Unternehmen, aktuelle Engpässe und ob ein technischer Audit wirklich sinnvoll ist."],
+  ["2", "Systemblick", "Website, Kontaktwege, Datenquellen, CRM-Nähe, Marketing und wiederkehrende Aufgaben werden strukturiert geprüft."],
+  ["3", "Bauplan", "Du bekommst eine klare Empfehlung für den ersten Pilotprozess: Aufwand, Nutzen, Risiko und nächste Schritte."],
+];
+
 const faqs = [
   [
     "Ist Flow Code Labs eine klassische Agentur?",
@@ -304,6 +310,33 @@ const structuredData = {
             <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
               <span class="font-mono text-sm text-emerald-300">{String(index + 1).padStart(2, "0")}</span>
               <p class="mt-4 font-semibold leading-snug text-zinc-100">{outcome}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
+      <div class="mx-auto grid max-w-7xl gap-8 px-6 py-20 sm:px-8 lg:grid-cols-[0.78fr_1.22fr]">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Anfragestrecke</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Ein klarer Einstieg statt offenes Projektchaos.</h2>
+          <p class="mt-4 text-zinc-400">
+            Der erste Schritt ist bewusst klein: verstehen, einordnen, priorisieren. Erst wenn der Nutzen sichtbar ist, wird gebaut.
+          </p>
+          <a
+            href="mailto:kontakt@flow-code-labs.io?subject=Flow%20Code%20Labs%20Audit-Anfrage"
+            class="mt-6 inline-flex text-sm font-semibold text-emerald-300 transition hover:text-emerald-200"
+          >
+            Direkt an kontakt@flow-code-labs.io schreiben
+          </a>
+        </div>
+        <div class="grid gap-4 md:grid-cols-3">
+          {auditProcess.map(([number, heading, text]) => (
+            <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
+              <span class="font-mono text-sm text-emerald-300">{number}</span>
+              <h3 class="mt-5 text-xl font-semibold text-zinc-50">{heading}</h3>
+              <p class="mt-4 text-sm leading-relaxed text-zinc-400">{text}</p>
             </div>
           ))}
         </div>
