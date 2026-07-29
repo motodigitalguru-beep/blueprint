@@ -8,6 +8,27 @@ interface Props {
 
 const { title, description } = Astro.props;
 const url = Astro.url.toString();
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Flow Code Labs",
+  url: "https://flow-code-labs.io",
+  email: "kontakt@flow-code-labs.io",
+  telephone: "+4915221048787",
+  description,
+  founder: { "@type": "Person", name: "Carsten Weber" },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Ostheimer Str. 42",
+    postalCode: "51103",
+    addressLocality: "Köln",
+    addressRegion: "NRW",
+    addressCountry: "DE",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: 50.9332, longitude: 7.0199 },
+  areaServed: "DE",
+};
 ---
 
 <!doctype html>
@@ -23,8 +44,16 @@ const url = Astro.url.toString();
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+
+    <meta name="geo.region" content="DE-NW" />
+    <meta name="geo.placename" content="Köln" />
+    <meta name="geo.position" content="50.9332;7.0199" />
+    <meta name="ICBM" content="50.9332, 7.0199" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
   </head>
   <body>
     <slot />
