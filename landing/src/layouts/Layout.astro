@@ -17,16 +17,14 @@ const orgSchema = {
   email: "kontakt@flow-code-labs.io",
   telephone: "+4915221048787",
   description,
-  founder: { "@type": "Person", name: "Carsten Weber" },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Ostheimer Str. 42",
-    postalCode: "51103",
-    addressLocality: "Köln",
+    streetAddress: "c/o Adressgeber #2146, An der Alten Ziegelei 38",
+    postalCode: "48157",
+    addressLocality: "Münster",
     addressRegion: "NRW",
     addressCountry: "DE",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 50.9332, longitude: 7.0199 },
   areaServed: "DE",
 };
 ---
@@ -46,9 +44,7 @@ const orgSchema = {
     <meta name="twitter:description" content={description} />
 
     <meta name="geo.region" content="DE-NW" />
-    <meta name="geo.placename" content="Köln" />
-    <meta name="geo.position" content="50.9332;7.0199" />
-    <meta name="ICBM" content="50.9332, 7.0199" />
+    <meta name="geo.placename" content="Münster" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
