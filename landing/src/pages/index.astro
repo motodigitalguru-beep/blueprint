@@ -4,76 +4,72 @@ import SignupForm from "../components/SignupForm.astro";
 
 export const prerender = true;
 
-const title = "Flow Code Labs — KI-Audits und Automationssysteme für KMU";
+const title = "Flow Code Labs — KI-Audits und Beratung für KMU";
 const description =
-  "Flow Code Labs baut technische KI-Audits, AAIOS-Workflows und Automationssysteme für KMU und Mittelstand.";
+  "Flow Code Labs berät kleine und mittlere Unternehmen zum Einsatz von KI: KI-Audits, Sicherheitsberatung und klare Entscheidungsvorlagen. Herstellerunabhängig und ergebnisoffen.";
 
 const auditAreas = [
-  "Website, SEO und Conversion",
-  "CRM, Leads und Kontaktwege",
-  "Datenflüsse und Schnittstellen",
-  "Backoffice und wiederkehrende Aufgaben",
-  "Marketing, Content und Kampagnen",
+  "Prozesse und wiederkehrende Aufgaben",
+  "Daten und Datenschutz",
+  "Software, Schnittstellen und Zugänge",
   "KI-Einsatz, Risiken und Freigaben",
+  "Anfragen und Kundenkontakt",
+  "Verantwortlichkeiten im Team",
 ];
 
-const products = [
+const principles = [
   {
-    name: "AAIOS",
-    eyebrow: "Operating System",
-    text: "Der interne Workspace für Analyse, Planung, Umsetzung und laufende Steuerung von KI-Workflows.",
-    href: "/aaios",
-    cta: "AAIOS ansehen",
+    name: "Herstellerunabhängig",
+    eyebrow: "Grundsatz",
+    text: "Wir empfehlen, was zu Ihrem Unternehmen passt. Im Rahmen der Beratung verkaufen wir keine Software.",
   },
   {
-    name: "AI Tresor",
-    eyebrow: "Security Product",
-    text: "Lokale Freigabe-Logik für Zugangsdaten, damit KI-Agenten arbeiten können, ohne Secrets im Chat zu sehen.",
-    href: "https://ai-tresor.de",
-    cta: "ai-tresor.de öffnen",
+    name: "Ergebnisoffen",
+    eyebrow: "Grundsatz",
+    text: "Auch „noch nicht“ oder „gar nicht“ ist ein gültiges Ergebnis. Die Beratung ist nicht an Folgeaufträge gebunden.",
   },
   {
-    name: "Agentic Build Stack",
-    eyebrow: "Development",
-    text: "Spezialisierte Code-Agenten für Backend, Frontend und Operator-Aufgaben im kontrollierten Entwicklungsprozess.",
+    name: "Strukturiert erhoben",
+    eyebrow: "Werkzeug",
+    text: "Für die Bestandsaufnahme nutzen wir die Audit-Software Flow Code Audit. Den Bericht prüft und verantwortet der Berater.",
   },
 ];
 
 const offers = [
-  ["01", "Technischer KI-Audit", "Wir prüfen Prozesse, Daten, Tools, Website, CRM, Tracking und Automationspotenzial."],
-  ["02", "Pilotprozess bauen", "Ein konkreter Ablauf wird mit AAIOS geplant, umgesetzt, getestet und messbar gemacht."],
-  ["03", "Automationssystem betreuen", "Laufende Optimierung, neue Workflows, Monitoring, Content und technische Weiterentwicklung."],
+  ["01", "KI-Audit", "Bestandsaufnahme von Prozessen, Daten, Software und bisherigem KI-Einsatz, mit priorisierten Empfehlungen."],
+  ["02", "Sicherheitsberatung", "Risiken beim Einsatz von KI: Zugänge, Datenflüsse, Freigaben und Verantwortlichkeiten."],
+  ["03", "Beratung zur Einführung", "Begleitung bei Auswahl und Einführungsplanung sowie Regeln für den KI-Einsatz im Team."],
 ];
 
 const outcomes = [
-  "Priorisierte Automationskarte mit Aufwand, Nutzen und Risiko",
-  "Technischer Blick auf Website, Tracking, CRM und Datenquellen",
-  "Konkreter Vorschlag für den ersten produktiven Pilotprozess",
-  "Entscheidungsvorlage: was bauen, was lassen, was später kommt",
+  "Priorisierte Übersicht: was sich lohnt, was Vorbereitung braucht, was Sie lassen sollten",
+  "Bewertung der Risiken bei Daten, Zugängen und Freigaben",
+  "Konkrete Empfehlung für den ersten Schritt",
+  "Schriftlicher Bericht, vom Berater geprüft und freigegeben",
 ];
 
 const auditProcess = [
-  ["1", "Kurzgespräch", "Wir klären Unternehmen, aktuelle Engpässe und ob ein technischer Audit wirklich sinnvoll ist."],
-  ["2", "Systemblick", "Website, Kontaktwege, Datenquellen, CRM-Nähe, Marketing und wiederkehrende Aufgaben werden strukturiert geprüft."],
-  ["3", "Bauplan", "Du bekommst eine klare Empfehlung für den ersten Pilotprozess: Aufwand, Nutzen, Risiko und nächste Schritte."],
+  ["1", "Kurzgespräch", "Wir klären Ausgangslage, Ziele und ob ein Audit für Ihr Unternehmen sinnvoll ist."],
+  ["2", "Bestandsaufnahme", "Prozesse, Daten, Software und bisheriger KI-Einsatz werden strukturiert erfasst und bewertet."],
+  ["3", "Bericht", "Sie erhalten eine klare Empfehlung mit Aufwand, Nutzen, Risiko und nächsten Schritten."],
 ];
 
 const faqs = [
   [
-    "Ist Flow Code Labs eine klassische Agentur?",
-    "Nein. Websites, Content und Kampagnen können Teil der Arbeit sein. Der Kern ist technische Analyse, Systemarchitektur und produktive KI-Automation.",
+    "Setzt Flow Code Labs die Empfehlungen auch um?",
+    "Nein. Flow Code Labs berät. Die Umsetzung vergeben Sie frei, an Ihr eigenes Team oder an einen Anbieter Ihrer Wahl.",
   ],
   [
     "Für wen ist der Audit gedacht?",
-    "Für KMU und mittelständische Betriebe, die viele wiederkehrende digitale Abläufe haben: Leads, Angebote, Backoffice, Marketing, Datenpflege oder interne Koordination.",
+    "Für kleine und mittlere Unternehmen, die KI sinnvoll einsetzen wollen oder schon einsetzen und wissen möchten, wo Nutzen und Risiken liegen.",
   ],
   [
-    "Muss schon eine KI-Infrastruktur vorhanden sein?",
-    "Nein. Der Audit klärt zuerst, welche Daten, Tools und Prozesse bereits existieren und wo KI sinnvoll eingesetzt werden kann.",
+    "Muss schon KI im Einsatz sein?",
+    "Nein. Der Audit klärt zuerst, welche Daten, Software und Abläufe es gibt und wo KI überhaupt sinnvoll ist.",
   ],
   [
-    "Welche Rolle spielt AI Tresor?",
-    "AI Tresor ist ein Produkt von Flow Code Labs mit eigener Website unter ai-tresor.de. Es schützt Zugangsdaten lokal und passt zu Agenten-Workflows, bei denen KI-Systeme kontrolliert arbeiten sollen.",
+    "Ist eine Förderung möglich?",
+    "Für Beratungsleistungen kann eine Förderung über das BAFA möglich sein. Ob Ihr Unternehmen die Voraussetzungen erfüllt, klären wir im Erstgespräch.",
   ],
 ];
 
@@ -85,12 +81,7 @@ const structuredData = {
   email: "kontakt@flow-code-labs.io",
   areaServed: "DE",
   description,
-  serviceType: [
-    "Technischer KI-Audit",
-    "KI-Automation",
-    "AAIOS Workflows",
-    "Automationssysteme für KMU",
-  ],
+  serviceType: ["KI-Audit", "KI-Beratung", "Sicherheitsberatung beim Einsatz von KI"],
 };
 ---
 
@@ -109,8 +100,8 @@ const structuredData = {
               <a href="/ki-audit" class="hidden text-xs font-medium text-zinc-400 transition hover:text-emerald-200 sm:inline">
                 KI-Audit
               </a>
-              <a href="/aaios" class="hidden text-xs font-medium text-zinc-400 transition hover:text-emerald-200 sm:inline">
-                AAIOS
+              <a href="#leistungen" class="hidden text-xs font-medium text-zinc-400 transition hover:text-emerald-200 sm:inline">
+                Leistungen
               </a>
               <a href="#kontakt" class="rounded-md border border-zinc-700 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-emerald-400 hover:text-emerald-200">
                 Audit anfragen
@@ -119,34 +110,34 @@ const structuredData = {
           </nav>
 
           <p class="mb-5 inline-flex rounded-md border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-xs font-medium text-emerald-200">
-            KI-Audits · AAIOS · Automationssysteme
+            KI-Audits · Beratung · Sicherheit
           </p>
           <h1 class="max-w-4xl text-4xl font-semibold leading-[1.04] tracking-normal text-zinc-50 sm:text-6xl">
-            Technische KI-Automation für KMU und Mittelstand.
+            KI-Beratung für kleine und mittlere Unternehmen.
           </h1>
           <p class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
-            Flow Code Labs analysiert Prozesse, Datenflüsse und digitale Engpässe und baut daraus produktive KI-Workflows mit AAIOS.
+            Flow Code Labs prüft, wo KI in Ihrem Unternehmen Nutzen bringt, welche Risiken entstehen und was zuerst kommen sollte. Am Ende steht eine klare Entscheidungsvorlage.
           </p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href="/ki-audit" class="inline-flex items-center justify-center rounded-md bg-emerald-400 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300">
               Audit starten
             </a>
-            <a href="/aaios" class="inline-flex items-center justify-center rounded-md border border-zinc-700 px-5 py-3 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-900">
-              System ansehen
+            <a href="#leistungen" class="inline-flex items-center justify-center rounded-md border border-zinc-700 px-5 py-3 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-900">
+              Leistungen ansehen
             </a>
           </div>
           <div class="mt-10 grid gap-4 text-sm text-zinc-400 sm:grid-cols-3">
             <div>
-              <span class="block text-2xl font-semibold text-zinc-100">2</span>
-              Pilotkunden in Betreuung
+              <span class="block text-2xl font-semibold text-zinc-100">Unabhängig</span>
+              von Herstellern und Software
             </div>
             <div>
-              <span class="block text-2xl font-semibold text-zinc-100">AAIOS</span>
-              als technische Systembasis
+              <span class="block text-2xl font-semibold text-zinc-100">Ergebnisoffen</span>
+              ohne Bindung an Folgeaufträge
             </div>
             <div>
-              <span class="block text-2xl font-semibold text-zinc-100">Agenten</span>
-              für Backend und Frontend
+              <span class="block text-2xl font-semibold text-zinc-100">BAFA</span>
+              Förderung kann möglich sein
             </div>
           </div>
         </div>
@@ -158,28 +149,28 @@ const structuredData = {
               <span class="h-2.5 w-2.5 rounded-full bg-amber-300"></span>
               <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
             </div>
-            <span class="font-mono text-xs text-zinc-500">aaios / automation workspace</span>
+            <span class="font-mono text-xs text-zinc-500">flow code audit / bestandsaufnahme</span>
           </div>
           <div class="grid gap-0 lg:grid-cols-[0.85fr_1.15fr]">
             <div class="border-b border-zinc-800 p-5 lg:border-b-0 lg:border-r">
-              <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Audit Eingang</p>
+              <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Prüffelder</p>
               <div class="space-y-3">
                 {auditAreas.slice(0, 4).map((area) => (
                   <div class="rounded-md border border-zinc-800 bg-zinc-900/70 p-3">
                     <p class="text-sm font-medium text-zinc-100">{area}</p>
-                    <p class="mt-2 font-mono text-xs text-zinc-500">status: prüfen</p>
+                    <p class="mt-2 font-mono text-xs text-zinc-500">status: in prüfung</p>
                   </div>
                 ))}
               </div>
             </div>
             <div class="p-5">
-              <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">AAIOS Ablauf</p>
+              <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Ablauf</p>
               <ol class="space-y-4">
                 {[
-                  ["Analyse", "Prozess, Daten und Tool-Landschaft sichtbar machen."],
-                  ["Priorisierung", "Die Automationen bauen, die schnell Wirkung zeigen."],
-                  ["Agentic Build", "Backend und Frontend/Operator-Aufgaben kontrolliert entwickeln."],
-                  ["Betrieb", "Messen, verbessern, dokumentieren und erweitern."],
+                  ["Bestandsaufnahme", "Prozesse, Daten und Software sichtbar machen."],
+                  ["Bewertung", "Nutzen, Aufwand und Risiko je Ansatzpunkt einschätzen."],
+                  ["Empfehlung", "Priorisieren: umsetzen, vorbereiten oder lassen."],
+                  ["Entscheidung", "Sie entscheiden, ob, wann und mit wem umgesetzt wird."],
                 ].map(([heading, text], index) => (
                   <li class="flex gap-4 rounded-md border border-zinc-800 bg-[#080a09] p-4">
                     <span class="font-mono text-sm text-emerald-300">{String(index + 1).padStart(2, "0")}</span>
@@ -199,10 +190,10 @@ const structuredData = {
     <section id="audit" class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
       <div class="grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
         <div>
-          <p class="text-sm uppercase tracking-widest text-emerald-300">Technischer Audit</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Erst verstehen. Dann automatisieren.</h2>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">KI-Audit</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Erst verstehen. Dann entscheiden.</h2>
           <p class="mt-4 text-zinc-400">
-            Ein KI-Projekt scheitert selten an der Idee. Es scheitert an unklaren Prozessen, Dateninseln, fehlenden Schnittstellen und falschen Erwartungen. Der Audit schafft die technische Grundlage.
+            Ein KI-Vorhaben scheitert selten an der Idee. Es scheitert an unklaren Abläufen, verstreuten Daten, offenen Sicherheitsfragen und falschen Erwartungen. Der Audit schafft dafür die Grundlage.
           </p>
         </div>
         <div class="grid gap-4 sm:grid-cols-2">
@@ -210,7 +201,7 @@ const structuredData = {
             <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-5">
               <h3 class="font-semibold text-zinc-100">{area}</h3>
               <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-                Bewertung, Engpass, Risiko und nächster sinnvoller Automationsschritt.
+                Bestandsaufnahme, Bewertung, Risiko und Empfehlung.
               </p>
             </div>
           ))}
@@ -218,20 +209,17 @@ const structuredData = {
       </div>
     </section>
 
-    <section id="system" class="border-y border-zinc-800/80 bg-zinc-950/60">
+    <section id="grundsaetze" class="border-y border-zinc-800/80 bg-zinc-950/60">
       <div class="mx-auto grid max-w-7xl gap-10 px-6 py-20 sm:px-8 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
-          <p class="text-sm uppercase tracking-widest text-emerald-300">AAIOS</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Das Betriebssystem hinter der Umsetzung.</h2>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Grundsätze</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Beratung bleibt Beratung.</h2>
           <p class="mt-4 text-zinc-400">
-            AAIOS verbindet Analyse, Content, SEO, Ads, Datenstruktur, externe Plattformen und Agentenarbeit in einem kontrollierten Workspace.
-          </p>
-          <p class="mt-4 text-zinc-500">
-            Die Entwicklung läuft mit spezialisierten KI-Coding-Agenten: ein Agent für Backend-Logik, ein Operator-Coworker für Frontend- und Browser-Aufgaben via MCP.
+            Unsere Empfehlungen hängen nicht davon ab, was danach gekauft oder beauftragt wird. Ob und mit wem Sie umsetzen, entscheiden Sie.
           </p>
         </div>
         <div class="grid gap-5 md:grid-cols-3">
-          {products.map((product) => (
+          {principles.map((product) => (
             <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
               <p class="font-mono text-xs uppercase tracking-widest text-emerald-300">{product.eyebrow}</p>
               <h3 class="mt-5 text-xl font-semibold text-zinc-50">{product.name}</h3>
@@ -252,37 +240,11 @@ const structuredData = {
       </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
-      <div class="mb-8 max-w-3xl">
-        <p class="text-sm uppercase tracking-widest text-emerald-300">Praxis statt Folien</p>
-        <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Zwei Pilotkunden laufen bereits im System.</h2>
-        <p class="mt-4 text-zinc-400">
-          Flow Code Labs baut nicht abstrakt. Die ersten Kundenprozesse werden im AAIOS betreut, ausgewertet und schrittweise automatisiert.
-        </p>
-      </div>
-      <div class="grid gap-5 lg:grid-cols-2">
-        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
-          <p class="font-mono text-xs uppercase tracking-widest text-zinc-500">Pilot 01</p>
-          <h3 class="mt-4 text-2xl font-semibold text-zinc-50">B.A.R.T. Rohrtechnik</h3>
-          <p class="mt-4 text-sm leading-relaxed text-zinc-400">
-            Erklärungsbedürftige Leistung, lokale Sichtbarkeit, Content, Leadtracking, Social Assets und laufende technische Marketing-Automation.
-          </p>
-        </div>
-        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
-          <p class="font-mono text-xs uppercase tracking-widest text-zinc-500">Pilot 02</p>
-          <h3 class="mt-4 text-2xl font-semibold text-zinc-50">KMU-Pilot im Aufbau</h3>
-          <p class="mt-4 text-sm leading-relaxed text-zinc-400">
-            Audit, Website-/Lead-System, Ads-Logik, CRM-nahe Prozesse und AAIOS-gestützte Betreuung als wiederverwendbares Modell.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
-      <div class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+    <section id="leistungen" class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
+      <div>
         <div class="mb-8 max-w-3xl">
-          <p class="text-sm uppercase tracking-widest text-emerald-300">Angebote</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Von der Analyse bis zum laufenden System.</h2>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Leistungen</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Drei Leistungen, ein Ziel: gute Entscheidungen.</h2>
         </div>
         <div class="grid gap-5 lg:grid-cols-3">
           {offers.map(([number, heading, text]) => (
@@ -296,11 +258,11 @@ const structuredData = {
       </div>
     </section>
 
-    <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
-      <div class="grid gap-8 lg:grid-cols-[0.78fr_1.22fr]">
+    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
+      <div class="mx-auto grid max-w-7xl gap-8 px-6 py-20 sm:px-8 lg:grid-cols-[0.78fr_1.22fr]">
         <div>
-          <p class="text-sm uppercase tracking-widest text-emerald-300">Audit-Ergebnis</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Am Ende steht kein Ideenpapier, sondern ein Bauplan.</h2>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Ergebnis</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Am Ende steht kein Ideenpapier, sondern eine Entscheidungsvorlage.</h2>
           <p class="mt-4 text-zinc-400">
             Der Audit soll nicht beeindrucken, sondern entscheiden helfen. Was lohnt sich jetzt, was braucht Vorbereitung und was ist nur Ablenkung?
           </p>
@@ -316,13 +278,13 @@ const structuredData = {
       </div>
     </section>
 
-    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
+    <section>
       <div class="mx-auto grid max-w-7xl gap-8 px-6 py-20 sm:px-8 lg:grid-cols-[0.78fr_1.22fr]">
         <div>
-          <p class="text-sm uppercase tracking-widest text-emerald-300">Anfragestrecke</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Ein klarer Einstieg statt offenes Projektchaos.</h2>
+          <p class="text-sm uppercase tracking-widest text-emerald-300">Einstieg</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Ein klarer Einstieg in drei Schritten.</h2>
           <p class="mt-4 text-zinc-400">
-            Der erste Schritt ist bewusst klein: verstehen, einordnen, priorisieren. Erst wenn der Nutzen sichtbar ist, wird gebaut.
+            Der erste Schritt ist bewusst klein: verstehen, einordnen, priorisieren. Entschieden wird erst, wenn Nutzen und Risiken klar sind.
           </p>
           <a
             href="mailto:kontakt@flow-code-labs.io?subject=Flow%20Code%20Labs%20Audit-Anfrage"
@@ -365,22 +327,22 @@ const structuredData = {
         <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <p class="text-sm uppercase tracking-widest text-emerald-300">Kontakt</p>
-            <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Erstes Audit-Gespräch anfragen.</h2>
+            <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Erstgespräch anfragen.</h2>
             <p class="mt-4 text-zinc-400">
-              Schreib uns kurz, wenn du prüfen willst, welche Prozesse in deinem Unternehmen sinnvoll automatisiert werden können.
+              Schreiben Sie uns kurz, worum es geht. Wir melden uns und klären, ob ein Audit für Ihr Unternehmen sinnvoll ist.
             </p>
             <div class="mt-6 grid gap-3 text-sm text-zinc-400 sm:grid-cols-3">
               <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
                 <p class="font-semibold text-zinc-100">KMU-Fokus</p>
-                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Praktische Systeme statt Enterprise-Theater.</p>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Empfehlungen, die zu Größe und Budget passen.</p>
               </div>
               <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
-                <p class="font-semibold text-zinc-100">Technisch</p>
-                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Audit, Architektur, Umsetzung und Betrieb.</p>
+                <p class="font-semibold text-zinc-100">Unabhängig</p>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Keine Bindung an Software oder Folgeaufträge.</p>
               </div>
               <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
-                <p class="font-semibold text-zinc-100">Produktnah</p>
-                <p class="mt-2 text-xs leading-relaxed text-zinc-500">AAIOS und AI Tresor wachsen aus realen Faellen.</p>
+                <p class="font-semibold text-zinc-100">Förderfähig</p>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-500">Eine Förderung über das BAFA kann möglich sein.</p>
               </div>
             </div>
           </div>

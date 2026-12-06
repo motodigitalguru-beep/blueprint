@@ -6,36 +6,36 @@ export const prerender = true;
 
 const title = "KI-Audit für KMU und Mittelstand — Flow Code Labs";
 const description =
-  "Technischer KI-Audit für KMU: Prozesse, Daten, Website, CRM, Marketing und Automationspotenziale prüfen und priorisieren.";
+  "KI-Audit für KMU: Prozesse, Daten, Software, Sicherheit und KI-Einsatz prüfen und priorisieren. Herstellerunabhängig und ergebnisoffen.";
 
 const checks = [
   ["Prozesse", "Welche Abläufe wiederholen sich und binden Zeit im Team?"],
   ["Daten", "Wo liegen Kundendaten, Leads, Inhalte und Entscheidungsgrundlagen?"],
-  ["Website & SEO", "Welche Seiten bringen Anfragen, welche bremsen Sichtbarkeit und Conversion?"],
-  ["CRM & Leads", "Wie kommen Anfragen rein, wer reagiert, was geht verloren?"],
-  ["Marketing", "Welche Inhalte, Anzeigen und Kanäle lassen sich systematisch steuern?"],
-  ["Automatisierung", "Welche Aufgaben kann KI heute übernehmen, welche brauchen Vorbereitung?"],
+  ["Software & Zugänge", "Welche Programme sind im Einsatz, wer hat worauf Zugriff, wo fehlen Schnittstellen?"],
+  ["Sicherheit & Datenschutz", "Welche Daten dürfen in KI-Werkzeuge, welche Freigaben und Regeln braucht es?"],
+  ["Kundenkontakt", "Wie kommen Anfragen rein, wer reagiert, was geht verloren?"],
+  ["KI-Einsatz", "Welche Aufgaben kann KI heute übernehmen, welche brauchen Vorbereitung?"],
 ];
 
 const steps = [
-  ["01", "Bestandsaufnahme", "Tools, Datenquellen, Kontaktwege, Website, Kampagnen und wiederkehrende Abläufe werden sichtbar gemacht."],
-  ["02", "Engpässe bewerten", "Wir unterscheiden echte Automationschancen von Nice-to-have-Ideen und riskanten Abkürzungen."],
-  ["03", "Pilot auswählen", "Ein erster Prozess wird so gewählt, dass Nutzen, Aufwand und Messbarkeit zusammenpassen."],
-  ["04", "Bauplan liefern", "Du bekommst eine priorisierte Roadmap für Umsetzung, Technik, Risiken und nächste Schritte."],
+  ["01", "Bestandsaufnahme", "Software, Datenquellen, Kontaktwege und wiederkehrende Abläufe werden strukturiert erfasst."],
+  ["02", "Engpässe bewerten", "Wir unterscheiden echte Chancen von Wunschideen und riskanten Abkürzungen."],
+  ["03", "Ersten Schritt festlegen", "Wir empfehlen einen ersten Schritt, bei dem Nutzen, Aufwand und Risiko zusammenpassen."],
+  ["04", "Bericht übergeben", "Sie erhalten einen schriftlichen Bericht mit Prioritäten, Risiken und nächsten Schritten."],
 ];
 
 const deliverables = [
   "Audit-Zusammenfassung mit Befund und Prioritäten",
-  "Automationskarte nach Nutzen, Aufwand und Risiko",
-  "Vorschlag für den ersten AAIOS-Pilotprozess",
-  "Technische Empfehlungen für Daten, Tracking und Schnittstellen",
-  "Klare Entscheidung: bauen, vorbereiten, lassen",
+  "Übersicht der Ansatzpunkte nach Nutzen, Aufwand und Risiko",
+  "Empfehlung für den ersten Schritt",
+  "Hinweise zu Datenschutz, Zugängen und Freigaben",
+  "Klare Einordnung: umsetzen, vorbereiten, lassen",
 ];
 
 const decisionGrid = [
-  ["Bauen", "Abläufe, die heute schon genug Daten, Wiederholung und wirtschaftlichen Nutzen haben."],
+  ["Umsetzen", "Abläufe, die heute schon genug Daten, Wiederholung und wirtschaftlichen Nutzen haben."],
   ["Vorbereiten", "Ideen mit Potenzial, bei denen zuerst Daten, Verantwortlichkeiten oder Schnittstellen sauber werden müssen."],
-  ["Lassen", "Automationen, die mehr Risiko, Pflegeaufwand oder Ablenkung erzeugen als echten Nutzen."],
+  ["Lassen", "Vorhaben, die mehr Risiko, Pflegeaufwand oder Ablenkung erzeugen als echten Nutzen."],
 ];
 
 const structuredData = {
@@ -63,7 +63,7 @@ const structuredData = {
             <span>Flow Code Labs</span>
           </a>
           <div class="flex items-center gap-3">
-            <a href="/aaios" class="hidden text-xs font-medium text-zinc-400 transition hover:text-emerald-200 sm:inline">AAIOS</a>
+            <a href="/#leistungen" class="hidden text-xs font-medium text-zinc-400 transition hover:text-emerald-200 sm:inline">Leistungen</a>
             <a href="/#kontakt" class="rounded-md border border-zinc-700 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-emerald-400 hover:text-emerald-200">
               Audit anfragen
             </a>
@@ -76,10 +76,10 @@ const structuredData = {
               KI-Audit für KMU und Mittelstand
             </p>
             <h1 class="max-w-4xl text-4xl font-semibold leading-[1.04] tracking-normal text-zinc-50 sm:text-6xl">
-              Erst prüfen, dann sinnvoll automatisieren.
+              Erst prüfen, dann entscheiden.
             </h1>
             <p class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
-              Der Flow-Code-Labs-Audit zeigt, welche Prozesse, Daten und Systeme wirklich für KI-Automation bereit sind und wo zuerst Ordnung geschaffen werden muss.
+              Der KI-Audit zeigt, wo KI in Ihrem Unternehmen Nutzen bringt, welche Risiken entstehen und wo zuerst Ordnung geschaffen werden muss.
             </p>
             <div class="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href="#kontakt" class="inline-flex items-center justify-center rounded-md bg-emerald-400 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300">
@@ -111,7 +111,7 @@ const structuredData = {
         <p class="text-sm uppercase tracking-widest text-emerald-300">Ablauf</p>
         <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Der Audit trennt Potenzial von Aktionismus.</h2>
         <p class="mt-4 text-zinc-400">
-          KI-Automation wird erst dann produktiv, wenn Prozesse, Daten, Verantwortlichkeiten und technische Grenzen klar sind.
+          KI bringt erst dann Nutzen, wenn Abläufe, Daten, Verantwortlichkeiten und Grenzen klar sind.
         </p>
       </div>
       <div class="grid gap-5 lg:grid-cols-4">
@@ -129,9 +129,9 @@ const structuredData = {
       <div class="mx-auto grid max-w-7xl gap-8 px-6 py-20 sm:px-8 lg:grid-cols-[0.82fr_1.18fr]">
         <div>
           <p class="text-sm uppercase tracking-widest text-emerald-300">Ergebnis</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Ein Bauplan für den ersten produktiven KI-Prozess.</h2>
+          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Eine Entscheidungsvorlage statt eines Ideenpapiers.</h2>
           <p class="mt-4 text-zinc-400">
-            Das Ergebnis ist eine technische Entscheidungsgrundlage. Nicht jede Idee wird umgesetzt. Die beste erste Automation ist die, die messbar entlastet und sauber betrieben werden kann.
+            Nicht jede Idee sollte umgesetzt werden. Der beste erste Schritt ist der, der messbar entlastet und sicher betrieben werden kann. Ob und mit wem Sie umsetzen, entscheiden Sie.
           </p>
         </div>
         <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
@@ -152,7 +152,7 @@ const structuredData = {
         <p class="text-sm uppercase tracking-widest text-emerald-300">Entscheidung</p>
         <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Der Audit endet mit einer ehrlichen Ampel.</h2>
         <p class="mt-4 text-zinc-400">
-          Nicht jede KI-Idee sollte sofort gebaut werden. Der Wert liegt darin, die richtige erste Automation auszuwählen und schlechte Abkürzungen sichtbar zu machen.
+          Nicht jede KI-Idee sollte sofort umgesetzt werden. Der Wert liegt darin, den richtigen ersten Schritt zu finden und riskante Abkürzungen sichtbar zu machen.
         </p>
       </div>
       <div class="grid gap-5 md:grid-cols-3">
@@ -172,7 +172,7 @@ const structuredData = {
             <p class="text-sm uppercase tracking-widest text-emerald-300">Kontakt</p>
             <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">KI-Audit anfragen.</h2>
             <p class="mt-4 text-zinc-400">
-              Beschreib kurz dein Unternehmen, deine Website und den Prozess, bei dem du Potenzial für Automatisierung siehst.
+              Beschreiben Sie kurz Ihr Unternehmen und das Vorhaben, bei dem Sie KI einsetzen möchten.
             </p>
             <p class="mt-4 text-sm leading-relaxed text-zinc-500">
               Alternativ direkt per E-Mail an{" "}
