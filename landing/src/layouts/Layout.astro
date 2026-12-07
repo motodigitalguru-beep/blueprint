@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const url = Astro.url.toString();
+const url = new URL(Astro.url.pathname, "https://flow-code-labs.io").toString();
 
 const orgSchema = {
   "@context": "https://schema.org",
@@ -37,6 +37,7 @@ const orgSchema = {
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <link rel="canonical" href={url} />
     <meta property="og:url" content={url} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
