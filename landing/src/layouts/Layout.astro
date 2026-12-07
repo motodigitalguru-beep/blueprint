@@ -7,7 +7,8 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const url = new URL(Astro.url.pathname, "https://flow-code-labs.io").toString();
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const url = new URL(path, "https://flow-code-labs.io").toString();
 
 const orgSchema = {
   "@context": "https://schema.org",
