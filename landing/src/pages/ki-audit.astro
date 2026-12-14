@@ -1,201 +1,33 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import SignupForm from "../components/SignupForm.astro";
+import PageHero from "../components/PageHero.astro";
+import LabsCta from "../components/LabsCta.astro";
+import { auditFields, labsResults } from "../content/labs";
 
 export const prerender = true;
 
-const title = "KI-Audit für KMU und Mittelstand — Flow Code Labs";
-const description =
-  "KI-Audit für KMU: Prozesse, Daten, Software, Sicherheit und KI-Einsatz prüfen und priorisieren. Herstellerunabhängig und ergebnisoffen.";
-
-const checks = [
-  ["Prozesse", "Welche Abläufe wiederholen sich und binden Zeit im Team?"],
-  ["Daten", "Wo liegen Kundendaten, Leads, Inhalte und Entscheidungsgrundlagen?"],
-  ["Software & Zugänge", "Welche Programme sind im Einsatz, wer hat worauf Zugriff, wo fehlen Schnittstellen?"],
-  ["Sicherheit & Datenschutz", "Welche Daten dürfen in KI-Werkzeuge, welche Freigaben und Regeln braucht es?"],
-  ["Kundenkontakt", "Wie kommen Anfragen rein, wer reagiert, was geht verloren?"],
-  ["KI-Einsatz", "Welche Aufgaben kann KI heute übernehmen, welche brauchen Vorbereitung?"],
-];
-
-const steps = [
-  ["01", "Bestandsaufnahme", "Software, Datenquellen, Kontaktwege und wiederkehrende Abläufe werden strukturiert erfasst."],
-  ["02", "Engpässe bewerten", "Wir unterscheiden echte Chancen von Wunschideen und riskanten Abkürzungen."],
-  ["03", "Ersten Schritt festlegen", "Wir empfehlen einen ersten Schritt, bei dem Nutzen, Aufwand und Risiko zusammenpassen."],
-  ["04", "Bericht übergeben", "Sie erhalten einen schriftlichen Bericht mit Prioritäten, Risiken und nächsten Schritten."],
-];
-
-const deliverables = [
-  "Audit-Zusammenfassung mit Befund und Prioritäten",
-  "Übersicht der Ansatzpunkte nach Nutzen, Aufwand und Risiko",
-  "Empfehlung für den ersten Schritt",
-  "Hinweise zu Datenschutz, Zugängen und Freigaben",
-  "Klare Einordnung: umsetzen, vorbereiten, lassen",
-];
-
-const decisionGrid = [
-  ["Umsetzen", "Abläufe, die heute schon genug Daten, Wiederholung und wirtschaftlichen Nutzen haben."],
-  ["Vorbereiten", "Ideen mit Potenzial, bei denen zuerst Daten, Verantwortlichkeiten oder Schnittstellen sauber werden müssen."],
-  ["Lassen", "Vorhaben, die mehr Risiko, Pflegeaufwand oder Ablenkung erzeugen als echten Nutzen."],
-];
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "KI-Audit für KMU und Mittelstand",
-  provider: {
-    "@type": "ProfessionalService",
-    name: "Flow Code Labs",
-    url: "https://flow-code-labs.io/",
-  },
-  areaServed: "DE",
-  description,
-};
+const title = "KI-Audit | Flow Code Labs – Erst verstehen, dann entscheiden";
+const description = "Bestandsaufnahme von Prozessen, Daten, Software und KI-Einsatz mit Bewertung von Nutzen und Risiken sowie priorisierten Empfehlungen für Ihr Unternehmen.";
 ---
 
-<Layout title={title} description={description}>
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-  <main class="min-h-screen bg-[#080a09] text-zinc-100">
-    <section class="border-b border-zinc-800/80">
-      <div class="mx-auto max-w-7xl px-6 py-8 sm:px-8">
-        <nav class="flex items-center justify-between text-sm text-zinc-400">
-          <a href="/" class="flex items-center gap-3 font-mono text-zinc-200" aria-label="Flow Code Labs Start">
-            <span class="grid h-8 w-8 place-items-center rounded-md border border-emerald-400/40 bg-emerald-400/10 text-xs font-semibold text-emerald-200">FCL</span>
-            <span>Flow Code Labs</span>
-          </a>
-          <div class="flex items-center gap-3">
-            <a href="/#leistungen" class="hidden text-xs font-medium text-zinc-400 transition hover:text-emerald-200 sm:inline">Leistungen</a>
-            <a href="/#kontakt" class="rounded-md border border-zinc-700 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-emerald-400 hover:text-emerald-200">
-              Audit anfragen
-            </a>
-          </div>
-        </nav>
-
-        <div class="grid gap-10 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:py-28">
-          <div>
-            <p class="mb-5 inline-flex rounded-md border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-xs font-medium text-emerald-200">
-              KI-Audit für KMU und Mittelstand
-            </p>
-            <h1 class="max-w-4xl text-4xl font-semibold leading-[1.04] tracking-normal text-zinc-50 sm:text-6xl">
-              Erst prüfen, dann entscheiden.
-            </h1>
-            <p class="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-400">
-              Der KI-Audit zeigt, wo KI in Ihrem Unternehmen Nutzen bringt, welche Risiken entstehen und wo zuerst Ordnung geschaffen werden muss.
-            </p>
-            <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href="#kontakt" class="inline-flex items-center justify-center rounded-md bg-emerald-400 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300">
-                Audit-Gespräch anfragen
-              </a>
-              <a href="#ablauf" class="inline-flex items-center justify-center rounded-md border border-zinc-700 px-5 py-3 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:bg-zinc-900">
-                Ablauf ansehen
-              </a>
-            </div>
-          </div>
-
-          <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-5 shadow-2xl shadow-emerald-950/20">
-            <p class="mb-4 text-xs uppercase tracking-widest text-zinc-500">Audit-Prüffelder</p>
-            <div class="grid gap-3 sm:grid-cols-2">
-              {checks.map(([heading, text]) => (
-                <div class="rounded-md border border-zinc-800 bg-[#080a09] p-4">
-                  <h2 class="font-semibold text-zinc-100">{heading}</h2>
-                  <p class="mt-2 text-sm leading-relaxed text-zinc-400">{text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+<Layout title={title} description={description} current="/ki-audit">
+  <main>
+    <PageHero eyebrow="KI-Audit" title="Erst verstehen." highlight="Dann entscheiden." text="Ein KI-Vorhaben scheitert selten an der Idee. Es scheitert an unklaren Abläufen, verstreuten Daten, offenen Sicherheitsfragen und falschen Erwartungen. Der Audit schafft dafür die Grundlage." />
+    <section class="pb">
+      <div class="container">
+        <div class="grid-3 grid-flush">
+          {auditFields.map((f) => (
+            <article class="card reveal"><h2 class="card-h">{f}</h2><p>Bestandsaufnahme, Bewertung, Risiko und Empfehlung.</p></article>
+          ))}
         </div>
-      </div>
-    </section>
-
-    <section id="ablauf" class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
-      <div class="mb-8 max-w-3xl">
-        <p class="text-sm uppercase tracking-widest text-emerald-300">Ablauf</p>
-        <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Der Audit trennt Potenzial von Aktionismus.</h2>
-        <p class="mt-4 text-zinc-400">
-          KI bringt erst dann Nutzen, wenn Abläufe, Daten, Verantwortlichkeiten und Grenzen klar sind.
-        </p>
-      </div>
-      <div class="grid gap-5 lg:grid-cols-4">
-        {steps.map(([number, heading, text]) => (
-          <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
-            <span class="font-mono text-sm text-emerald-300">{number}</span>
-            <h3 class="mt-5 text-xl font-semibold text-zinc-50">{heading}</h3>
-            <p class="mt-4 text-sm leading-relaxed text-zinc-400">{text}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section class="border-y border-zinc-800/80 bg-zinc-950/60">
-      <div class="mx-auto grid max-w-7xl gap-8 px-6 py-20 sm:px-8 lg:grid-cols-[0.82fr_1.18fr]">
-        <div>
-          <p class="text-sm uppercase tracking-widest text-emerald-300">Ergebnis</p>
-          <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Eine Entscheidungsvorlage statt eines Ideenpapiers.</h2>
-          <p class="mt-4 text-zinc-400">
-            Nicht jede Idee sollte umgesetzt werden. Der beste erste Schritt ist der, der messbar entlastet und sicher betrieben werden kann. Ob und mit wem Sie umsetzen, entscheiden Sie.
-          </p>
-        </div>
-        <div class="rounded-lg border border-zinc-800 bg-[#080a09] p-6">
-          <ul class="space-y-4">
-            {deliverables.map((item) => (
-              <li class="flex gap-3 text-sm leading-relaxed text-zinc-300">
-                <span class="mt-1 h-2 w-2 rounded-full bg-emerald-400"></span>
-                <span>{item}</span>
-              </li>
-            ))}
+        <div class="mt-16 reveal">
+          <h2 class="sub-h2">Ihre Entscheidungsvorlage</h2>
+          <ul class="plain-list">
+            {labsResults.map((r) => <li>{r}</li>)}
           </ul>
         </div>
       </div>
     </section>
-
-    <section class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
-      <div class="mb-8 max-w-3xl">
-        <p class="text-sm uppercase tracking-widest text-emerald-300">Entscheidung</p>
-        <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">Der Audit endet mit einer ehrlichen Ampel.</h2>
-        <p class="mt-4 text-zinc-400">
-          Nicht jede KI-Idee sollte sofort umgesetzt werden. Der Wert liegt darin, den richtigen ersten Schritt zu finden und riskante Abkürzungen sichtbar zu machen.
-        </p>
-      </div>
-      <div class="grid gap-5 md:grid-cols-3">
-        {decisionGrid.map(([heading, text]) => (
-          <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6">
-            <h3 class="text-xl font-semibold text-zinc-50">{heading}</h3>
-            <p class="mt-4 text-sm leading-relaxed text-zinc-400">{text}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <section id="kontakt" class="mx-auto max-w-7xl px-6 py-20 sm:px-8">
-      <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-6 sm:p-8 lg:p-10">
-        <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div>
-            <p class="text-sm uppercase tracking-widest text-emerald-300">Kontakt</p>
-            <h2 class="mt-3 text-3xl font-semibold tracking-normal text-zinc-50">KI-Audit anfragen.</h2>
-            <p class="mt-4 text-zinc-400">
-              Beschreiben Sie kurz Ihr Unternehmen und das Vorhaben, bei dem Sie KI einsetzen möchten.
-            </p>
-            <p class="mt-4 text-sm leading-relaxed text-zinc-500">
-              Alternativ direkt per E-Mail an{" "}
-              <a href="mailto:kontakt@flow-code-labs.io?subject=Flow%20Code%20Labs%20KI-Audit" class="text-emerald-300 transition hover:text-emerald-200">
-                kontakt@flow-code-labs.io
-              </a>
-              .
-            </p>
-          </div>
-          <div>
-            <SignupForm intent="flow-code-audit" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="mx-auto flex max-w-7xl flex-col gap-4 border-t border-zinc-900 px-6 py-8 text-sm text-zinc-500 sm:px-8 md:flex-row md:items-center md:justify-between">
-      <span>© 2026 Flow Code Labs</span>
-      <div class="flex flex-wrap gap-x-5 gap-y-2">
-        <a href="/" class="transition hover:text-zinc-300">Start</a>
-        <a href="/impressum" class="transition hover:text-zinc-300">Impressum</a>
-        <a href="/datenschutz" class="transition hover:text-zinc-300">Datenschutz</a>
-      </div>
-    </footer>
+    <LabsCta />
   </main>
 </Layout>

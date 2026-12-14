@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import LabsCta from "../components/LabsCta.astro";
+import { labsServices, labsPrinciples } from "../content/labs";
+
+export const prerender = true;
+
+const title = "Leistungen | Flow Code Labs – KI-Audit und Beratung";
+const description = "KI-Audit, Sicherheitsberatung und Beratung zur Einführung: unabhängige Empfehlungen für den sinnvollen KI-Einsatz in kleinen und mittleren Unternehmen.";
+---
+
+<Layout title={title} description={description} current="/leistungen">
+  <main>
+    <PageHero eyebrow="Leistungen" title="Drei Leistungen, ein Ziel:" highlight="gute Entscheidungen." text="Unsere Empfehlungen hängen nicht davon ab, was danach gekauft oder beauftragt wird. Ob und mit wem Sie umsetzen, entscheiden Sie." />
+    <section class="pb">
+      <div class="container">
+        <div class="grid-3 grid-flush">
+          {labsServices.map((s) => (
+            <article class="card card-lg svc reveal"><span class="tag-plain">{s.tag}</span><h2 class="card-h lg">{s.title}</h2><p>{s.desc}</p></article>
+          ))}
+        </div>
+        <div class="grid-3 mt-16">
+          {labsPrinciples.map((p) => (
+            <div class="principle reveal"><h3>{p.title}</h3><p>{p.desc}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <LabsCta />
+  </main>
+</Layout>

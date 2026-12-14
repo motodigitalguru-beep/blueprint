@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import SignupForm from "../components/SignupForm.astro";
+import { LABS_EMAIL } from "../content/labs";
+
+export const prerender = true;
+
+const title = "Erstgespräch anfragen | Flow Code Labs";
+const description = "Schreiben Sie Flow Code Labs kurz, worum es geht. Im Erstgespräch klären wir, ob ein KI-Audit für Ihr Unternehmen sinnvoll ist.";
+const points = [
+  { title: "KMU-Fokus", desc: "Empfehlungen, die zu Größe und Budget passen." },
+  { title: "Unabhängig", desc: "Keine Bindung an Software oder Folgeaufträge." },
+  { title: "Förderung", desc: "Eine Förderung über das BAFA kann möglich sein. Ob Ihr Unternehmen die Voraussetzungen erfüllt, klären wir im Erstgespräch." },
+];
+const mailto = `mailto:${LABS_EMAIL}?subject=${encodeURIComponent("Flow Code Labs Audit-Anfrage")}`;
+---
+
+<Layout title={title} description={description} current="/kontakt">
+  <main>
+    <section class="contact">
+      <div class="page-glow" aria-hidden="true"></div>
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow fade-up">Kontakt</p>
+          <h1 class="fade-up d1">Erstgespräch <span class="gold-text">anfragen.</span></h1>
+          <p class="lead fade-up d2">Schreiben Sie uns kurz, worum es geht. Wir melden uns und klären, ob ein Audit für Ihr Unternehmen sinnvoll ist.</p>
+          <div class="text-points">
+            {points.map((p) => (
+              <div class="reveal-left"><h2>{p.title}</h2><p>{p.desc}</p></div>
+            ))}
+          </div>
+        </div>
+
+        <div class="request fade-up d3">
+          <Icon name="mail" class="icon icon-8" />
+          <h2 class="with-icon">Audit anfragen</h2>
+          <p>Die Anfrage geht an Flow Code Labs. Bitte keine Passwörter, API-Keys oder Zugangsdaten senden.</p>
+          <SignupForm />
+          <p class="mail-alt">Lieber per E-Mail? <a href={mailto}>{LABS_EMAIL}</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

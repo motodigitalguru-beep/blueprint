@@ -1,0 +1,12 @@
+---
+interface Props { eyebrow: string; title: string; highlight: string; text: string }
+const { eyebrow, title, highlight, text } = Astro.props;
+---
+<section class="page-hero">
+  <div class="page-glow" aria-hidden="true"></div>
+  <div class="container">
+    <p class="eyebrow fade-up">{eyebrow}</p>
+    <h1 class="fade-up d1">{title} <span class="gold-text">{highlight}</span></h1>
+    <p class="lead fade-up d2">{text}</p>
+  </div>
+</section>

@@ -1,12 +1,15 @@
 ---
-import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { LABS_EMAIL } from "../content/labs";
 
 interface Props {
   title: string;
   description: string;
+  current?: string;
+  heroPreload?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, current = "", heroPreload = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const url = new URL(path, "https://flow-code-labs.io").toString();
 
@@ -28,6 +31,12 @@ const orgSchema = {
   },
   areaServed: "DE",
 };
+
+const nav = [
+  { href: "/ki-audit", label: "KI-Audit" },
+  { href: "/leistungen", label: "Leistungen" },
+  { href: "/kontakt", label: "Kontakt" },
+];
 ---
 
 <!doctype html>
@@ -35,25 +44,86 @@ const orgSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:site_name" content="Flow Code Labs" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <link rel="canonical" href={url} />
     <meta property="og:url" content={url} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-
+    <meta name="author" content="Flow Code Labs" />
+    <meta name="theme-color" content="#1a1f2e" />
     <meta name="geo.region" content="DE-NW" />
     <meta name="geo.placename" content="Münster" />
-
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-
+    <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+    {heroPreload && <link rel="preload" href="/assets/img/hero.webp" as="image" fetchpriority="high" />}
+    <link rel="stylesheet" href="/assets/site.css" />
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    <slot name="head" />
   </head>
   <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <a href="/" class="logo" aria-label="Flow Code Labs – Startseite">FLOW CODE <span>LABS</span></a>
+        <nav class="nav" aria-label="Hauptnavigation">
+          {nav.map((n) => (
+            <a class="link-underline" href={n.href} aria-current={n.href === current ? "page" : undefined}>{n.label}</a>
+          ))}
+        </nav>
+        <a class="btn btn-gold btn-sm header-cta" href="/kontakt">Erstgespräch anfragen</a>
+        <details class="menu">
+          <summary aria-label="Menü"><Icon name="menu" class="icon icon-5 i-open" /><Icon name="x" class="icon icon-5 i-close" /></summary>
+          <nav class="menu-panel" aria-label="Menü">
+            {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+            <a class="btn btn-gold" href="/kontakt">Erstgespräch anfragen</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+
     <slot />
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="logo" aria-label="Flow Code Labs – Startseite">FLOW CODE <span>LABS</span></a>
+            <p class="claim">KI-Audits · Beratung · Sicherheit</p>
+            <p class="fine">Unabhängige Beratung für kleine und mittlere Unternehmen. Die Umsetzung vergeben Sie frei an Ihr Team oder einen Anbieter Ihrer Wahl.</p>
+          </div>
+          <div>
+            <h3>Leistungen</h3>
+            <ul>
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Kontakt</h3>
+            <ul>
+              <li><a href="/kontakt">Erstgespräch anfragen</a></li>
+              <li><a href={`mailto:${LABS_EMAIL}`}>{LABS_EMAIL}</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Rechtliches</h3>
+            <ul>
+              <li><a href="/impressum">Impressum</a></li>
+              <li><a href="/datenschutz">Datenschutz</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Flow Code Labs. Alle Rechte vorbehalten.</p>
+          <p>Audit-Software: <a class="link-underline" href="https://flowcode.software">Flow Code Audit</a></p>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

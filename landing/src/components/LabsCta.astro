@@ -1,0 +1,21 @@
+---
+import Icon from "./Icon.astro";
+import { LABS_EMAIL } from "../content/labs";
+interface Props { id?: string }
+const { id } = Astro.props;
+---
+<section class="section" id={id}>
+  <div class="container">
+    <div class="cta reveal">
+      <div class="cta-glow a" aria-hidden="true"></div>
+      <div class="cta-glow b" aria-hidden="true"></div>
+      <div class="cta-inner">
+        <p class="eyebrow">Kontakt</p>
+        <h2>Erstgespräch anfragen.</h2>
+        <p>Schreiben Sie uns kurz, worum es geht. Wir melden uns und klären, ob ein Audit für Ihr Unternehmen sinnvoll ist.</p>
+        <a class="btn btn-gold" href="/kontakt">Audit anfragen <Icon name="arrow" /></a>
+        <small>Per E-Mail an {LABS_EMAIL}</small>
+      </div>
+    </div>
+  </div>
+</section>

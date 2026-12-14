@@ -1,93 +1,23 @@
 ---
-interface Props {
-  intent?: "early-access" | "founders-access" | "flow-code-audit";
-}
-
-const { intent = "flow-code-audit" } = Astro.props;
-const isAudit = intent === "flow-code-audit";
+// Anfrageformular für Flow Code Labs. Sendet an /api/leads (weiter an AAIOS),
+// unverändert in der Logik; nur das Erscheinungsbild ist neu.
+import Icon from "./Icon.astro";
 ---
 
-<form id="signup-form" class="max-w-xl">
-  <input type="hidden" name="intent" value={intent} />
-  {isAudit && (
-    <input
-      type="text"
-      name="hp"
-      autocomplete="off"
-      tabindex="-1"
-      aria-hidden="true"
-      class="hidden"
-    />
-  )}
-  <div class="grid gap-3">
-    {isAudit && (
-      <div class="grid gap-3 sm:grid-cols-2">
-        <input
-          type="text"
-          name="name"
-          autocomplete="name"
-          placeholder="Name"
-          class="rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-        />
-        <input
-          type="text"
-          name="company"
-          autocomplete="organization"
-          placeholder="Unternehmen"
-          class="rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-        />
-      </div>
-    )}
-    <div class="flex flex-col gap-3 sm:flex-row">
-      <input
-        type="email"
-        name="email"
-        required
-        autocomplete="email"
-        placeholder="name@unternehmen.de"
-        class="flex-1 rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-      />
-      {!isAudit && (
-        <button
-          type="submit"
-          class="whitespace-nowrap rounded-lg bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-glow disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          Founders Access reservieren
-        </button>
-      )}
-    </div>
-    {isAudit && (
-      <>
-        <input
-          type="url"
-          name="website"
-          autocomplete="url"
-          placeholder="Website oder Domain"
-          class="rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-        />
-        <textarea
-          name="message"
-          rows="4"
-          placeholder="Worum geht es?"
-          class="resize-none rounded-lg border border-zinc-800 bg-ink-soft px-4 py-3 text-zinc-100 placeholder-zinc-500 transition focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-        ></textarea>
-        <button
-          type="submit"
-          class="rounded-lg bg-accent px-6 py-3 font-medium text-white transition hover:bg-accent-glow disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          Audit anfragen
-        </button>
-      </>
-    )}
+<form id="signup-form" class="lead-form" novalidate>
+  <div class="hp" aria-hidden="true">
+    <label>Bitte leer lassen <input type="text" name="hp" autocomplete="off" tabindex="-1" /></label>
   </div>
-  <p class="mt-3 text-xs leading-relaxed text-zinc-500">
-    {isAudit
-      ? "Die Anfrage geht an Flow Code Labs. Bitte keine Passwörter, API-Keys oder Zugangsdaten senden."
-      : "19 Euro Founders Access. Noch keine Zahlung, kein Kaufvertrag, keine Zugangsdaten eingeben."}
-  </p>
+  <div class="row">
+    <label>Name<input type="text" name="name" autocomplete="name" placeholder="Vor- und Nachname" /></label>
+    <label>Unternehmen<input type="text" name="company" autocomplete="organization" placeholder="Firma" /></label>
+  </div>
+  <label>E-Mail<input type="email" name="email" required autocomplete="email" placeholder="name@unternehmen.de" /></label>
+  <label>Website<input type="text" name="website" autocomplete="url" placeholder="Website oder Domain (optional)" /></label>
+  <label>Worum geht es?<textarea name="message" rows="4" placeholder="Kurz Ihre Ausgangslage oder Frage"></textarea></label>
+  <button type="submit" class="btn btn-gold btn-block">Audit anfragen <Icon name="arrow" /></button>
 </form>
-
-<p id="signup-message" class="mt-3 text-sm min-h-[1.25rem]" aria-live="polite"></p>
+<p id="signup-message" class="form-msg" aria-live="polite"></p>
 
 <script>
   const form = document.getElementById("signup-form") as HTMLFormElement | null;
@@ -98,78 +28,46 @@ const isAudit = intent === "flow-code-audit";
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const formData = new FormData(form);
-      const email = formData.get("email")?.toString().trim();
-      if (!email) return;
-
-      const intent = formData.get("intent")?.toString().trim() || "founders-access";
-
-      if (intent === "flow-code-audit") {
-        const payload = {
-          name: formData.get("name")?.toString().trim() || "",
-          company: formData.get("company")?.toString().trim() || "",
-          website: formData.get("website")?.toString().trim() || "",
-          email,
-          message: formData.get("message")?.toString().trim() || "",
-          source: "flow-code-labs.io",
-          hp: formData.get("hp")?.toString().trim() || "",
-        };
-
-        button.disabled = true;
-        message.textContent = "";
-        message.className = "mt-3 text-sm min-h-[1.25rem] text-zinc-400";
-        message.textContent = "Anfrage wird an Flow Code Labs gesendet...";
-
-        try {
-          const res = await fetch("/api/leads", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-          });
-          const data = await res.json().catch(() => ({}));
-
-          if (!res.ok || data?.ok === false) {
-            throw new Error(data?.error || "Anfrage konnte nicht gespeichert werden.");
-          }
-
-          form.reset();
-          message.className = "mt-3 text-sm min-h-[1.25rem] text-emerald-400";
-          message.textContent = data?.dedup
-            ? "Danke. Deine Anfrage liegt bereits vor, wir melden uns mit den nächsten Schritten."
-            : "Danke. Deine Anfrage ist angekommen. Wir melden uns mit den nächsten Schritten.";
-        } catch (err) {
-          const msg = err instanceof Error ? err.message : "Anfrage konnte nicht gespeichert werden.";
-          message.className = "mt-3 text-sm min-h-[1.25rem] text-red-400";
-          message.textContent = `${msg} Bitte schreiben Sie alternativ direkt an kontakt@flow-code-labs.io.`;
-        } finally {
-          button.disabled = false;
-        }
+      const email = formData.get("email")?.toString().trim() || "";
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        message.className = "form-msg err";
+        message.textContent = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
         return;
       }
 
+      const payload = {
+        name: formData.get("name")?.toString().trim() || "",
+        company: formData.get("company")?.toString().trim() || "",
+        website: formData.get("website")?.toString().trim() || "",
+        email,
+        message: formData.get("message")?.toString().trim() || "",
+        source: "flow-code-labs.io",
+        hp: formData.get("hp")?.toString().trim() || "",
+      };
+
       button.disabled = true;
-      message.textContent = "";
-      message.className = "mt-3 text-sm min-h-[1.25rem] text-zinc-400";
-      message.textContent = "Reservierung wird gesendet...";
+      message.className = "form-msg";
+      message.textContent = "Anfrage wird an Flow Code Labs gesendet …";
 
       try {
-        const res = await fetch("/api/signup", {
+        const res = await fetch("/api/leads", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(Object.fromEntries(formData.entries())),
+          body: JSON.stringify(payload),
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data?.error || "Something went wrong");
+        if (!res.ok || data?.ok === false) {
+          throw new Error(data?.error || "Anfrage konnte nicht gespeichert werden.");
         }
         form.reset();
-        message.className = "mt-3 text-sm min-h-[1.25rem] text-emerald-400";
-        message.textContent = intent === "flow-code-audit"
-          ? "Danke. Deine Flow-Code-Labs-Anfrage ist angekommen. Wir melden uns mit den nächsten Schritten."
-          : "Dein AI-Tresor-Founders-Platz ist vorgemerkt. Wir melden uns mit den nächsten Schritten.";
+        message.className = "form-msg ok";
+        message.textContent = data?.dedup
+          ? "Danke. Ihre Anfrage liegt bereits vor, wir melden uns mit den nächsten Schritten."
+          : "Danke. Ihre Anfrage ist angekommen. Wir melden uns mit den nächsten Schritten.";
       } catch (err) {
-        const msg = err instanceof Error ? err.message : "Something went wrong";
-        message.className = "mt-3 text-sm min-h-[1.25rem] text-red-400";
-        message.textContent = `${msg} Bitte schreiben Sie alternativ direkt an kontakt@flow-code-labs.io.`;
+        const msg = err instanceof Error ? err.message : "Anfrage konnte nicht gespeichert werden.";
+        message.className = "form-msg err";
+        message.textContent = `${msg} Bitte schreiben Sie alternativ direkt an ${"kontakt@flow-code-labs.io"}.`;
       } finally {
         button.disabled = false;
       }
